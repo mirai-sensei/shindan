@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>7つの夜の書き出し帳｜タクスー霊視 みらい先生</title>
+<style>
+  :root{
+    --bg:#12121f; --bg2:#1b1b30; --card:#20203a; --line:#3a3a5c;
+    --ink:#f2ecdf; --sub:#b9b4c9; --gold:#d8b36a; --gold2:#b98f3e;
+    --ok:#8fd0a0; --danger:#e08a8a;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  body{margin:0; background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%);
+    color:var(--ink); font-family:"Hiragino Mincho ProN","Yu Mincho",serif;
+    line-height:1.9; min-height:100vh;}
+  .wrap{max-width:640px; margin:0 auto; padding:20px 16px 56px;}
+  h1{font-size:24px; text-align:center; margin:18px 0 2px; letter-spacing:.06em;}
+  .brand{text-align:center; color:var(--gold); font-size:13px; letter-spacing:.18em; margin:0 0 6px;}
+  .lead{text-align:center; color:var(--sub); font-size:14px; margin:6px 12px 20px;}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px 16px; margin:14px 0;}
+  .card h2{font-size:17px; margin:0 0 10px; color:var(--gold); letter-spacing:.05em;}
+  label{font-size:14px; color:var(--sub);}
+  input[type="text"], textarea{
+    width:100%; background:#14142a; color:var(--ink); border:1px solid var(--line);
+    border-radius:10px; padding:12px; font-size:16px; font-family:inherit; line-height:1.8;}
+  textarea{min-height:180px; resize:vertical;}
+  input[type="text"]:focus, textarea:focus{outline:2px solid var(--gold2); border-color:var(--gold2);}
+  button{
+    appearance:none; border:1px solid var(--gold2); background:var(--gold); color:#241c08;
+    font-family:inherit; font-size:16px; font-weight:bold; letter-spacing:.05em;
+    border-radius:999px; padding:12px 22px; cursor:pointer; width:100%; margin-top:12px;}
+  button.sub{background:transparent; color:var(--gold); font-weight:normal;}
+  button.small{width:auto; padding:6px 14px; font-size:13px; margin-top:0;}
+  .err{color:var(--danger); font-size:14px; min-height:1.6em; text-align:center;}
+  .night-item{display:flex; align-items:center; gap:12px; width:100%; text-align:left;
+    background:#14142a; border:1px solid var(--line); border-radius:12px; padding:14px;
+    color:var(--ink); cursor:pointer; margin:8px 0; font-family:inherit;}
+  .night-item .no{color:var(--gold); font-size:13px; white-space:nowrap;}
+  .night-item .ttl{font-size:16px; flex:1;}
+  .night-item .mark{font-size:13px; color:var(--ok); white-space:nowrap;}
+  .night-item .mark.todo{color:var(--sub);}
+  .hint{color:var(--sub); font-size:14px; margin:4px 0 12px;}
+  .saved-note{color:var(--ok); font-size:13px; text-align:right; min-height:1.5em;}
+  .cal{width:100%; border-collapse:collapse; text-align:center; font-size:14px;}
+  .cal th{color:var(--sub); font-weight:normal; padding:4px 0;}
+  .cal td{padding:6px 0; color:var(--sub); position:relative;}
+  .cal td.wrote{color:var(--ink); font-weight:bold;}
+  .cal td.wrote::after{content:""; display:block; width:6px; height:6px; border-radius:50%;
+    background:var(--gold); margin:2px auto 0;}
+  .cal td.today{color:var(--gold);}
+  .phrase{display:flex; gap:8px; align-items:flex-start; background:#14142a; border:1px solid var(--line);
+    border-radius:10px; padding:10px 12px; margin:8px 0;}
+  .phrase p{margin:0; flex:1; font-size:15px; white-space:pre-wrap; word-break:break-word;}
+  .phrase button{width:auto; margin:0; padding:4px 12px; font-size:12px; background:transparent; color:var(--danger); border-color:var(--danger);}
+  .stat{display:flex; gap:10px; text-align:center;}
+  .stat div{flex:1; background:#14142a; border:1px solid var(--line); border-radius:10px; padding:10px 4px;}
+  .stat b{display:block; font-size:22px; color:var(--gold);}
+  .stat span{font-size:12px; color:var(--sub);}
+  .foot{color:var(--sub); font-size:12px; text-align:center; margin-top:28px; line-height:1.8;}
+  a{color:var(--gold);}
+  .hidden{display:none !important;}
+  .backlink{background:none; border:none; color:var(--gold); width:auto; padding:0; font-size:14px; margin:0 0 8px;}
+  select{background:#14142a; color:var(--ink); border:1px solid var(--line); border-radius:8px; padding:8px; font-size:14px; font-family:inherit;}
+  .past-entry{border-top:1px dashed var(--line); padding:10px 0;}
+  .past-entry h3{font-size:14px; color:var(--gold); margin:0 0 4px;}
+  .past-entry p{margin:0; font-size:14px; white-space:pre-wrap; word-break:break-word;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- 合言葉の入口 -->
+  <section id="gate">
+    <p class="brand">タクスー霊視 みらい先生</p>
+    <h1>7つの夜の書き出し帳</h1>
+    <p class="lead">ジャーナリング「彼のことで頭がいっぱいの夜に」の購入特典アプリです。<br>
+    記事の中でお知らせしている「合言葉」を入れてください。</p>
+    <div class="card">
+      <label for="pass">合言葉</label>
+      <input type="text" id="pass" autocomplete="off" placeholder="合言葉を入力">
+      <p class="err" id="gate-err"></p>
+      <button id="gate-btn">開く</button>
+      <p class="hint" style="margin-top:14px;">使い方：①合言葉を入れて開く ②今夜のテーマを選んで書く ③書いたものは、この端末の中に自動で残ります。</p>
+    </div>
+    <p class="foot">記録は、あなたの端末の中にだけ保存されます。外部に送信されることはありません。</p>
+  </section>
+
+  <!-- 本体 -->
+  <section id="app" class="hidden">
+    <p class="brand">タクスー霊視 みらい先生</p>
+    <h1>7つの夜の書き出し帳</h1>
+    <p class="lead" id="round-label"></p>
+
+    <div class="card">
+      <div class="stat">
+        <div><b id="stat-nights">0 / 7</b><span>書けた夜</span></div>
+        <div><b id="stat-days">0</b><span>書いた日数</span></div>
+        <div><b id="stat-round">1</b><span>周目</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>今夜の書き出し</h2>
+      <div id="night-list"></div>
+      <p class="hint">テーマは、記事「彼のことで頭がいっぱいの夜に」の目次と同じ順番です。記事を読みながら、こちらに書き出してください。順番どおりでなくても構いません。</p>
+    </div>
+
+    <!-- 書く画面 -->
+    <div class="card hidden" id="editor">
+      <button class="backlink" id="back-btn">← 夜の一覧にもどる</button>
+      <h2 id="ed-title"></h2>
+      <p class="hint" id="ed-hint"></p>
+      <textarea id="ed-text" placeholder="ここに書き出してください。きれいな文章でなくて大丈夫です。"></textarea>
+      <p class="saved-note" id="ed-saved"></p>
+    </div>
+
+    <div class="card">
+      <h2>書いた日のカレンダー</h2>
+      <p class="hint" id="cal-title" style="text-align:center;"></p>
+      <table class="cal" id="cal"></table>
+    </div>
+
+    <div class="card">
+      <h2>「送る一言」の候補置き場</h2>
+      <p class="hint">第7の夜に向けて、思いついた一言をここに貯めておけます。送るかどうかは、気持ちが整ってから決めてください。</p>
+      <input type="text" id="phrase-input" placeholder="一言の候補を書く">
+      <button class="sub" id="phrase-add">候補に加える</button>
+      <div id="phrase-list"></div>
+    </div>
+
+    <div class="card hidden" id="round-card">
+      <h2>7つの夜を終えたら</h2>
+      <p class="hint">同じ悩みでも、書く内容は変わっていきます。もう一度、最初から回すことができます。前の周の記録は、下の「これまでの記録」で読み返せます。</p>
+      <button id="next-round-btn">もう一度、最初から回す</button>
+    </div>
+
+    <div class="card hidden" id="past-card">
+      <h2>これまでの記録</h2>
+      <label for="past-select">見る周を選ぶ</label><br>
+      <select id="past-select"></select>
+      <div id="past-view"></div>
+    </div>
+
+    <p class="foot">
+      記録は、あなたの端末の中にだけ保存されます。外部に送信されることはありません。<br>
+      ブラウザのデータを消すと、記録も消えます。大切な言葉は、記事のノートなどにも書き写しておいてください。<br>
+      連動記事：<a href="https://note.com/miraisensei/n/nf4d36196f24d" target="_blank" rel="noopener">「彼のことで頭がいっぱいの夜に」</a>
+    </p>
+  </section>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var PASS = "まよなかのてがみ";
+  var KEY = "yoru7cho_v1";
+  var NIGHTS = [
+    {t:"頭の中を、そのまま出す", h:"きれいに書こうとしなくて大丈夫です。今、頭の中にあるものを、そのまま置いてください。"},
+    {t:"「事実」と「想像」を分ける", h:"実際に起きたことと、まだ起きていない想像を、ゆっくり分けて書いてみてください。"},
+    {t:"本当は、何がほしいのか", h:"「彼に愛されたい」の手前にある、あなたの本当の願いを見つめる夜です。"},
+    {t:"彼の側の景色を、少しだけ見る", h:"許すためではなく、想像が膨らみすぎていないか確かめるために、彼の側に少しだけ立ってみます。"},
+    {t:"自分を責める言葉を、ほどく", h:"自分を責める言葉を書き出して、親しい友人にかける言葉に置き換えてみてください。"},
+    {t:"待つ時間の、過ごし方を決める", h:"待つ時間のうち、少しだけ自分のために取り戻す。その過ごし方を決める夜です。"},
+    {t:"「送る一言」を決める", h:"これまでの6つの夜を読み返して、気持ちを整えたあなたの一言を決めてください。送らない、という選択も立派な答えです。"}
+  ];
+
+  function load(){
+    try{
+      var raw = localStorage.getItem(KEY);
+      if(raw){ return JSON.parse(raw); }
+    }catch(e){}
+    return { unlocked:false, round:1, rounds:{}, phrases:[] };
+  }
+  function save(){
+    try{ localStorage.setItem(KEY, JSON.stringify(data)); }catch(e){}
+  }
+  var data = load();
+
+  function todayStr(){
+    var d = new Date();
+    var m = ("0"+(d.getMonth()+1)).slice(-2);
+    var day = ("0"+d.getDate()).slice(-2);
+    return d.getFullYear()+"-"+m+"-"+day;
+  }
+  function roundData(r){
+    if(!data.rounds[r]){ data.rounds[r] = {}; }
+    return data.rounds[r];
+  }
+  function entry(r, n){
+    var rd = roundData(r);
+    if(!rd[n]){ rd[n] = { text:"", date:"" }; }
+    return rd[n];
+  }
+  function writtenDates(){
+    var set = {};
+    Object.keys(data.rounds).forEach(function(r){
+      var rd = data.rounds[r];
+      Object.keys(rd).forEach(function(n){
+        if(rd[n].date){ set[rd[n].date] = true; }
+      });
+    });
+    return set;
+  }
+  function nightsDone(r){
+    var rd = roundData(r), c = 0;
+    for(var i=1;i<=7;i++){ if(rd[i] && rd[i].text && rd[i].text.trim()){ c++; } }
+    return c;
+  }
+
+  var gate = document.getElementById("gate");
+  var app = document.getElementById("app");
+
+  document.getElementById("gate-btn").addEventListener("click", function(){
+    var v = document.getElementById("pass").value.trim();
+    if(v === PASS){
+      data.unlocked = true; save(); showApp();
+    }else{
+      document.getElementById("gate-err").textContent = "合言葉が違うようです。記事の中の案内を、もう一度ご確認ください。";
+    }
+  });
+  document.getElementById("pass").addEventListener("keydown", function(e){
+    if(e.key === "Enter"){ document.getElementById("gate-btn").click(); }
+  });
+
+  var currentNight = null;
+
+  function showApp(){
+    gate.classList.add("hidden");
+    app.classList.remove("hidden");
+    render();
+  }
+
+  function render(){
+    document.getElementById("round-label").textContent =
+      data.round + "周目 ― 寝る前の静かな時間に、1つの夜ずつ進めてください。";
+    document.getElementById("stat-nights").textContent = nightsDone(data.round) + " / 7";
+    document.getElementById("stat-days").textContent = Object.keys(writtenDates()).length;
+    document.getElementById("stat-round").textContent = data.round;
+
+    var list = document.getElementById("night-list");
+    list.innerHTML = "";
+    NIGHTS.forEach(function(night, idx){
+      var n = idx + 1;
+      var e = entry(data.round, n);
+      var done = !!(e.text && e.text.trim());
+      var btn = document.createElement("button");
+      btn.className = "night-item";
+      btn.innerHTML = "";
+      var no = document.createElement("span"); no.className = "no"; no.textContent = "第" + n + "の夜";
+      var ttl = document.createElement("span"); ttl.className = "ttl"; ttl.textContent = night.t;
+      var mark = document.createElement("span");
+      mark.className = "mark" + (done ? "" : " todo");
+      mark.textContent = done ? "書けました" : "これから";
+      btn.appendChild(no); btn.appendChild(ttl); btn.appendChild(mark);
+      btn.addEventListener("click", function(){ openEditor(n); });
+      list.appendChild(btn);
+    });
+
+    renderCalendar();
+    renderPhrases();
+
+    var rc = document.getElementById("round-card");
+    if(nightsDone(data.round) === 7){ rc.classList.remove("hidden"); }
+    else{ rc.classList.add("hidden"); }
+
+    var pc = document.getElementById("past-card");
+    var pastRounds = Object.keys(data.rounds).filter(function(r){ return Number(r) < data.round; });
+    if(pastRounds.length){
+      pc.classList.remove("hidden");
+      var sel = document.getElementById("past-select");
+      var cur = sel.value;
+      sel.innerHTML = "";
+      pastRounds.forEach(function(r){
+        var opt = document.createElement("option");
+        opt.value = r; opt.textContent = r + "周目";
+        sel.appendChild(opt);
+      });
+      if(cur && pastRounds.indexOf(cur) >= 0){ sel.value = cur; }
+      renderPast();
+    }else{
+      pc.classList.add("hidden");
+    }
+    save();
+  }
+
+  function renderCalendar(){
+    var now = new Date();
+    var y = now.getFullYear(), m = now.getMonth();
+    document.getElementById("cal-title").textContent = y + "年" + (m+1) + "月";
+    var dates = writtenDates();
+    var first = new Date(y, m, 1);
+    var startDay = first.getDay();
+    var lastDate = new Date(y, m+1, 0).getDate();
+    var today = todayStr();
+    var html = "<tr><th>日</th><th>月</th><th>火</th><th>水</th><th>木</th><th>金</th><th>土</th></tr><tr>";
+    var i, cell = 0;
+    for(i=0;i<startDay;i++){ html += "<td></td>"; cell++; }
+    for(var d=1; d<=lastDate; d++){
+      var ds = y + "-" + ("0"+(m+1)).slice(-2) + "-" + ("0"+d).slice(-2);
+      var cls = "";
+      if(dates[ds]){ cls = "wrote"; }
+      if(ds === today){ cls += " today"; }
+      html += "<td class=\"" + cls + "\">" + d + "</td>";
+      cell++;
+      if(cell % 7 === 0 && d < lastDate){ html += "</tr><tr>"; }
+    }
+    html += "</tr>";
+    document.getElementById("cal").innerHTML = html;
+  }
+
+  function renderPhrases(){
+    var box = document.getElementById("phrase-list");
+    box.innerHTML = "";
+    data.phrases.forEach(function(p, idx){
+      var div = document.createElement("div");
+      div.className = "phrase";
+      var txt = document.createElement("p"); txt.textContent = p;
+      var del = document.createElement("button"); del.textContent = "消す";
+      del.addEventListener("click", function(){
+        data.phrases.splice(idx, 1); save(); renderPhrases();
+      });
+      div.appendChild(txt); div.appendChild(del);
+      box.appendChild(div);
+    });
+  }
+
+  document.getElementById("phrase-add").addEventListener("click", function(){
+    var inp = document.getElementById("phrase-input");
+    var v = inp.value.trim();
+    if(!v){ return; }
+    data.phrases.push(v); inp.value = ""; save(); renderPhrases();
+  });
+
+  function openEditor(n){
+    currentNight = n;
+    var night = NIGHTS[n-1];
+    document.getElementById("ed-title").textContent = "第" + n + "の夜 ― " + night.t;
+    document.getElementById("ed-hint").textContent = night.h;
+    var e = entry(data.round, n);
+    document.getElementById("ed-text").value = e.text || "";
+    document.getElementById("ed-saved").textContent = e.date ? ("書いた日：" + e.date) : "";
+    document.getElementById("editor").classList.remove("hidden");
+    document.getElementById("editor").scrollIntoView({behavior:"smooth"});
+  }
+
+  document.getElementById("ed-text").addEventListener("input", function(){
+    if(currentNight === null){ return; }
+    var e = entry(data.round, currentNight);
+    e.text = this.value;
+    if(e.text.trim() && !e.date){ e.date = todayStr(); }
+    if(!e.text.trim()){ e.date = ""; }
+    save();
+    document.getElementById("ed-saved").textContent =
+      e.date ? ("保存しました（書いた日：" + e.date + "）") : "";
+    document.getElementById("stat-nights").textContent = nightsDone(data.round) + " / 7";
+    document.getElementById("stat-days").textContent = Object.keys(writtenDates()).length;
+    renderCalendar();
+  });
+
+  document.getElementById("back-btn").addEventListener("click", function(){
+    document.getElementById("editor").classList.add("hidden");
+    currentNight = null;
+    render();
+  });
+
+  document.getElementById("next-round-btn").addEventListener("click", function(){
+    data.round += 1;
+    roundData(data.round);
+    currentNight = null;
+    document.getElementById("editor").classList.add("hidden");
+    save(); render();
+    window.scrollTo({top:0, behavior:"smooth"});
+  });
+
+  document.getElementById("past-select").addEventListener("change", renderPast);
+
+  function renderPast(){
+    var sel = document.getElementById("past-select");
+    var r = sel.value;
+    var view = document.getElementById("past-view");
+    view.innerHTML = "";
+    if(!r){ return; }
+    var rd = roundData(Number(r));
+    NIGHTS.forEach(function(night, idx){
+      var n = idx + 1;
+      var e = rd[n];
+      if(e && e.text && e.text.trim()){
+        var div = document.createElement("div");
+        div.className = "past-entry";
+        var h = document.createElement("h3");
+        h.textContent = "第" + n + "の夜 ― " + night.t + (e.date ? "（" + e.date + "）" : "");
+        var p = document.createElement("p"); p.textContent = e.text;
+        div.appendChild(h); div.appendChild(p);
+        view.appendChild(div);
+      }
+    });
+    if(!view.children.length){
+      view.innerHTML = "<p class='hint'>この周の記録はまだありません。</p>";
+    }
+  }
+
+  if(data.unlocked){ showApp(); }
+})();
+</script>
+</body>
+</html>
