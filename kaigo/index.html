@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>介護のしんどさ診断｜脳活呼吸メソッド</title>
+<meta property="og:title" content="介護のしんどさ診断｜脳活呼吸メソッド">
+<meta property="og:description" content="家族の介護で疲れていませんか。10の質問で、あなたのしんどさが「体の疲れ」か「心の疲れ」か、今の状態をそっと確かめる無料のセルフチェックです。">
+<meta property="og:type" content="website">
+<!--
+介護のしんどさ診断 実装メモ（2026-12-07）
+
+■ 文章の正本
+チャタロー納品「成果_えもん_介護のしんどさ診断_文章一式_2026-12-06.md」（第3弾・仕事4-c）。
+質問10問・結果4タイプの文面は、この原稿が土台。一次検品（agy経路・2026-12-07）の指摘13件を受け、
+症状の断定の緩和・タイプDの言い換え・質問文と選択肢の整合などの直しを反映済み（直しの記録は同フォルダの作業記録に保存）。採点は各問0〜3点（まったくない0／あまりない1／
+ときどきある2／よくある3）、合計0〜30点で、0〜7=A／8〜15=B／16〜23=C／24〜30=D。
+
+■ 判定は医療的な判断ではない
+原稿の注意書きどおり、セルフチェックの目安であることを開始画面・結果画面に明記する。
+
+■ 計測・保存の仕組み（ため息タイプ診断と同じ型）
+- イベントは window.dataLayer に積むだけ（kaigo_start / kaigo_complete / kaigo_line_click /
+  kaigo_mail_register）。流入元 src はURLパラメータから取得し全イベントに付ける。
+- 診断完了時に、受け皿（emon-receiver）へ visitor_id と結果を送る（診断結果とメール登録を
+  結びつけ、顧客カルテへつなぐため）。送信に失敗しても診断の表示は続ける。
+- メール登録フォームは受け皿 POST /api/register へ、src・result_type・visitor_id を渡す。
+
+■ 導線
+結果画面の最後は LINE 登録への案内（特典『ため息を「ほっ」に変える、5つの呼吸の処方箋』）。
+あわせて「次の一歩」として上機嫌くらぶ（noteメンバーシップ）を置く。
+-->
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0;}
+body { font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", "Noto Sans JP", sans-serif; background: linear-gradient(180deg, #fdf8f0 0%, #f3ece1 100%); color: #3d3630; min-height: 100vh;}
+.wrap { max-width: 640px; margin: 0 auto; padding: 24px 16px 48px;}
+.card { background: #fffdf9; border-radius: 20px; padding: 32px 24px; box-shadow: 0 4px 24px rgba(120, 90, 40, 0.10);}
+h1 { font-size: 28px; line-height: 1.5; color: #5a4632; text-align: center; margin-bottom: 12px;}
+.sub { text-align: center; font-size: 16px; line-height: 1.8; color: #7a6a58; margin-bottom: 24px;}
+.badge { display: inline-block; background: #f0e4cf; color: #8a6b45; border-radius: 999px; padding: 4px 14px; font-size: 13px; margin-bottom: 16px;}
+.center { text-align: center;}
+.btn { display: block; width: 100%; border: none; cursor: pointer; border-radius: 999px; padding: 16px 20px; font-size: 18px; font-weight: bold; transition: transform .15s, box-shadow .15s; font-family: inherit;}
+.btn-main { background: linear-gradient(90deg, #d9903f, #c4742a); color: #fff; box-shadow: 0 4px 14px rgba(196,116,42,.35);}
+.btn-main:hover { transform: translateY(-2px);}
+.btn-line { background: #06c755; color: #fff; box-shadow: 0 4px 14px rgba(6,199,85,.3); text-decoration: none; text-align: center; margin-top: 12px;}
+.btn-ghost { background: #f3ece1; color: #7a6a58; margin-top: 12px;}
+.progress { height: 8px; background: #efe6d6; border-radius: 999px; overflow: hidden; margin-bottom: 8px;}
+.progress > div { height: 100%; background: #d9903f; border-radius: 999px; transition: width .3s;}
+.qcount { font-size: 13px; color: #a08b6f; text-align: right; margin-bottom: 16px;}
+.qtext { font-size: 20px; line-height: 1.6; font-weight: bold; color: #5a4632; margin-bottom: 20px;}
+.choice { display: block; width: 100%; text-align: left; background: #fdf6ea; border: 2px solid #eadfc8; border-radius: 14px; padding: 16px 18px; font-size: 16px; line-height: 1.6; color: #4a3f34; cursor: pointer; margin-bottom: 12px; transition: border-color .15s, background .15s; font-family: inherit;}
+.choice:hover { border-color: #d9903f; background: #fdf1dc;}
+.rtype { font-size: 26px; font-weight: bold; color: #c4742a; text-align: center; margin: 8px 0 8px;}
+.rscore { text-align: center; font-size: 15px; color: #8a6b45; margin-bottom: 8px;}
+.disclaimer { font-size: 13px; line-height: 1.7; color: #97836a; text-align: center; margin-bottom: 20px;}
+.rbody { font-size: 16px; line-height: 1.9; margin-bottom: 16px;}
+.breath { background: #fdf6ea; border-radius: 14px; padding: 16px 18px; font-size: 16px; line-height: 1.8; margin-bottom: 20px;}
+.ladder { background: #fdf6ea; border: 2px solid #eadfc8; border-radius: 14px; padding: 18px; margin-bottom: 20px;}
+.ladder .ltitle { font-size: 17px; font-weight: bold; color: #5a4632; margin-bottom: 12px;}
+.ladder .step { font-size: 15px; line-height: 1.8; margin-bottom: 14px;}
+.ladder .step:last-child { margin-bottom: 0;}
+.ladder .sname { font-weight: bold; color: #c4742a;}
+.ladder a { color: #c4742a; font-weight: bold;}
+.sharebox { background: #fdf6ea; border: 2px solid #eadfc8; border-radius: 14px; padding: 18px; margin-bottom: 20px; text-align: center;}
+.sharetitle { font-size: 15px; letter-spacing: 0.12em; color: #8a6b45; margin-bottom: 10px; font-weight: bold;}
+.sharecanvas { width: 100%; height: auto; border-radius: 10px; display: block; margin-bottom: 14px;}
+.btn-sharex { background: #14171a; color: #fff; box-shadow: 0 4px 14px rgba(20,23,26,.3); margin-top: 12px;}
+.prep { background: #f7f1e5; border: 2px dashed #e0d0ae; border-radius: 14px; padding: 16px 18px; font-size: 14px; line-height: 1.8; color: #7a6a58; margin-top: 20px;}
+.prep .ptitle { font-weight: bold; color: #5a4632; margin-bottom: 4px;}
+.note { font-size: 13px; line-height: 1.7; color: #97836a; margin-top: 16px;}
+.hidden { display: none;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- スタート画面 -->
+<div id="screen-start" class="card">
+<div class="center"><span class="badge">無料・10の質問・約2分</span></div>
+<h1>介護のしんどさ診断</h1>
+<p class="sub">家族の介護で、疲れていませんか。<br>10の質問に答えるだけで、あなたのしんどさが今どのあたりにあるか、そっと確かめるセルフチェックです。あなたの疲れは、体の疲れですか、心の疲れですか。</p>
+<button class="btn btn-main" onclick="startQuiz()">診断をはじめる</button>
+<p class="note">この診断は、医療的な判断をするものではありません。いまのしんどさに気づくための、セルフチェックの目安です。点数の高さが、あなたのがんばりの足りなさを示すものではありません。</p>
+</div>
+
+<!-- 質問画面 -->
+<div id="screen-quiz" class="card hidden">
+<div class="progress"><div id="bar" style="width:0%"></div></div>
+<div class="qcount" id="qcount"></div>
+<div class="qtext" id="qtext"></div>
+<div id="choices"></div>
+</div>
+
+<!-- 結果画面 -->
+<div id="screen-result" class="card hidden">
+<div class="center"><span class="badge">あなたの介護のしんどさは</span></div>
+<div class="rtype" id="rtype"></div>
+<div class="rscore" id="rscore"></div>
+<p class="disclaimer">この結果は、医療的な判断をするものではありません。いまのしんどさに気づくための、セルフチェックの目安です。</p>
+<p class="rbody" id="rbody"></p>
+<div class="breath" id="rbreath"></div>
+<div class="sharebox">
+<div class="sharetitle">結果を画像で残せます</div>
+<canvas id="shareCanvas" width="1200" height="630" class="sharecanvas" aria-label="結果シェア画像"></canvas>
+<button class="btn btn-main" type="button" onclick="downloadShareImage()">結果画像を保存する</button>
+<button class="btn btn-sharex" type="button" onclick="shareOnX()">Xでシェアする</button>
+<p class="note">「結果画像を保存する」で、あなたのタイプ入りの画像を手元に残せます。Xでシェアするときは、保存した画像を添付すると、画像つきで投稿できます。</p>
+</div>
+<a class="btn btn-line" id="linebtn" href="https://lin.ee/jhfj0n5" target="_blank" rel="noopener">LINEで無料特典を受け取る</a>
+<p class="note">LINEで友だち追加をすると、無料特典『ため息を「ほっ」に変える、5つの呼吸の処方箋』をお届けします。あなたのタイプに合った呼吸のやり方が分かります。配信が不要になったら、いつでもブロックで止められます。</p>
+<div class="ladder">
+<div class="ltitle">次の一歩</div>
+<div class="step"><span class="sname">上機嫌くらぶ（月額¥2,980）</span><br>
+一人だと続かない、という方へ。「上機嫌くらぶ」は、週1回の音声配信やスライド講座で、呼吸の実践を一緒に続ける場所です。介護の毎日の中でも、自分のための時間を持つ練習を、一緒に続けましょう。いつでも退会できます。<br>
+<a href="https://note.com/brain_laughter/membership" target="_blank" rel="noopener">上機嫌くらぶを見る（noteメンバーシップ）</a></div>
+</div>
+<div class="prep">
+<div class="ptitle">メールでも受け取れます（無料）</div>
+<form id="mailform">
+<label>メールアドレス<br>
+<input type="email" name="email" required placeholder="you@example.com"
+ style="width:100%;padding:12px;font-size:16px;border:1px solid #d8c9ae;border-radius:8px;box-sizing:border-box;margin-top:6px;">
+</label>
+<input type="hidden" name="src" id="mf-src">
+<input type="hidden" name="result_type" id="mf-type">
+<label style="display:block;margin-top:10px;font-size:14px;">
+<input type="checkbox" name="consent_benefit" value="1" required>
+ 特典『ため息を「ほっ」に変える、5つの呼吸の処方箋』の送付を希望します（必須）</label>
+<label style="display:block;margin-top:6px;font-size:14px;">
+<input type="checkbox" name="consent_newsletter" value="1">
+ 呼吸法の案内メールを受け取ります（任意）</label>
+<button class="btn btn-main" type="submit" style="margin-top:14px;">メールで受け取る</button>
+<p class="note" id="mf-msg"></p>
+</form>
+</div>
+<p class="note">この診断は、医療的な判断をするものではありません。いまのしんどさに気づくための、セルフチェックの目安です。<br>
+体や心の不調が続くときは、お住まいの地域の相談窓口や、かかりつけの医療機関に相談してみてください。<br>
+呼吸のやり方は、無理のない範囲で行ってください。体調がすぐれないときは、無理に続けないでください。</p>
+<button class="btn btn-ghost" onclick="location.reload()">もう一度診断する</button>
+<p class="note">えもん(笑門)ひろし｜笑いヨガティーチャー／脳活呼吸メソッド</p>
+</div>
+
+</div>
+
+<script>
+// ===== 流入元（src）の取得と保持 =====
+const SRC = new URLSearchParams(location.search).get("src") || "direct";
+try { sessionStorage.setItem("kaigo_src", SRC); } catch (e) {}
+
+// ===== 計測（dataLayerへ積むだけ。外部送信はしない） =====
+window.dataLayer = window.dataLayer || [];
+function track(eventName, params) {
+  window.dataLayer.push(Object.assign({ event: eventName, src: SRC }, params || {}));
+}
+
+const CHOICES = [
+  [0, "まったくない"],
+  [1, "あまりない"],
+  [2, "ときどきある"],
+  [3, "よくある"]
+];
+
+const QUESTIONS = [
+  "朝、目が覚めたとき、「今日も介護の一日が始まる」と思うと気が重くなりますか。",
+  "夜、布団に入っても、介護のことが頭から離れず、なかなか眠れないことがありますか。",
+  "介護の合間に、自分のための時間を取ることが難しいと感じますか。",
+  "介護をしている家族の言動に、つい声を荒らげてしまい、あとで後悔することがありますか。",
+  "体のだるさや、肩こり・腰の重さなど、体の不調を感じることがありますか。",
+  "「わたしがやらなければ」という気持ちで、ほかの家族や周りの人に頼るのが難しいと感じますか。",
+  "介護のことを誰かに話したくても、話せる相手がなかなか見つからないと感じることがありますか。",
+  "自分の楽しみや、好きだったことを、後回しにしていると感じることがありますか。",
+  "介護の先のことが見えず、「このままいつまで続くのだろう」と不安になることがありますか。",
+  "「わたしは、もうがんばれないかもしれない」と感じることがありますか。"
+];
+
+// 結果文・案内文は文章一式（2026-12-06納品）の原稿どおり。
+const RESULTS = {
+  A: { name: "まだ少し余裕のあるしんどさ",
+    body: "いまのところは、まだ少し気持ちや体に余裕を残せている状態かもしれません。朝の重さや夜の眠りにくさなどは、まだ気にならないか、あってもときどき程度かもしれません。ただ、「まだ大丈夫」と思えるうちに、自分のための小さな時間を、ひとつだけ確保しておくことをおすすめします。しんどさは、気づかないうちにたまっていくものです。余裕のあるいまのうちに、息を整える習慣を持っておくと、あとが少しだけ楽になるかもしれません。",
+    breath: "そのひとつの方法として、『ほっ呼吸』を試してみませんか。鼻で4秒吸って、口で8秒吐く。それだけの、短い呼吸です。朝の支度の前や、夜の布団に入る前に、1回だけ。呼吸が、あなたの味方になってくれるかもしれません。詳しいやり方は、えもんの無料特典『ため息を「ほっ」に変える、5つの呼吸の処方箋』でお伝えしています。" },
+  B: { name: "気づかないうちにたまっているしんどさ",
+    body: "いまは、気づかないうちに疲れが少しずつたまってきている状態かもしれません。朝の重さや夜の眠りにくさなどが、ときどき顔を出すようになってきているかもしれません。まだがんばれる、と思えるかもしれません。でも、しんどさは、たまった分だけ、静かに重くなります。いまのうちに、自分のための小さな時間を、ひとつだけ確保してみてください。ひとりで抱えたままにしないことが、無理を重ねすぎないためのコツかもしれません。",
+    breath: "たまったしんどさの合間に、ほんのひと息つくための呼吸を試してみませんか。鼻で4秒吸って、口で8秒吐く『ほっ呼吸』は、それだけの短い呼吸です。介護の合間の、ほんのひと息に。呼吸が、あなたの味方になってくれるかもしれません。詳しいやり方は、えもんの無料特典『ため息を「ほっ」に変える、5つの呼吸の処方箋』でお伝えしています。しんどさが続くときは、お住まいの地域の相談窓口に話してみることも、ひとつの方法です。" },
+  C: { name: "体と心の両方が疲れているしんどさ",
+    body: "いまは、体と心の両方に疲れがたまっている状態かもしれません。朝の重さや夜の眠りにくさ、体のだるさなど、いくつもの疲れのサインが重なっているかもしれません。それは、あなたが手を抜いているからではありません。これまでずっと無理を重ねてきたからかもしれません。いま大切なのは、さらに力を振り絞ることではなく、少しだけ休む時間をつくることです。休むことは、さぼることではありません。ご自身の体と心を守るための、大切な時間です。",
+    breath: "体と心の両方が疲れているときこそ、短い呼吸で、ほんのひと息ついてみませんか。鼻で4秒吸って、口で8秒吐く『ほっ呼吸』は、それだけの短い呼吸です。無理のない範囲で、1回だけ。呼吸が、あなたの味方になってくれるかもしれません。詳しいやり方は、えもんの無料特典『ため息を「ほっ」に変える、5つの呼吸の処方箋』でお伝えしています。しんどさが続くときは、お住まいの地域の相談窓口や、かかりつけの医療機関に相談してみてください。ひとりで抱えたままにしないことが大切です。" },
+  D: { name: "ひとりで背負う重さが大きくなっているしんどさ",
+    body: "いまは、ひとりで背負うものがとても大きくなっている状態かもしれません。朝の重さや夜の眠りにくさ、体のだるさ、「もうがんばれないかもしれない」という気持ちなど、いくつものつらさが重なっているかもしれません。これは、あなたが弱いからではありません。ひとりで、ずっとがんばり続けてきたからです。いまは、もう少しがんばることよりも、誰かの力を借りる方法を少しずつ探してみてもよい時期かもしれません。頼ることは、負けることではありません。あなたが少しでも息をつけるようにするための、大切な一歩です。",
+    breath: "ひとりで背負うものが大きくなっているときこそ、短い呼吸で、ほんのひと息ついてみませんか。鼻で4秒吸って、口で8秒吐く『ほっ呼吸』は、それだけの短い呼吸です。無理のない範囲で、1回だけ。呼吸が、あなたの味方になってくれるかもしれません。詳しいやり方は、えもんの無料特典『ため息を「ほっ」に変える、5つの呼吸の処方箋』でお伝えしています。そして、つらさが続くときは、お住まいの地域の相談窓口や、かかりつけの医療機関など、外の力に預けてみることも選択肢のひとつです。誰かに言葉にしてみるだけでも、気持ちが少し整理されることがあります。" }
+};
+
+let current = 0;
+let started = false;
+let resultType = null;
+let totalScore = 0;
+const answers = [];
+
+// ===== 診断結果の保存（診断タイプの保存） =====
+// 仮の識別子（visitor_id）をブラウザに残し、診断完了のたびに受け皿へ送る。
+// メール登録のときに同じ visitor_id を渡すことで、診断結果とメールが結びつく。
+function getVisitorId() {
+  try {
+    let v = localStorage.getItem("emon_visitor_id");
+    if (!v) {
+      v = (window.crypto && crypto.randomUUID) ? crypto.randomUUID()
+        : "v" + Date.now().toString(36) + Math.random().toString(36).slice(2, 12);
+      localStorage.setItem("emon_visitor_id", v);
+    }
+    return v;
+  } catch (e) { return ""; }
+}
+const VISITOR_ID = getVisitorId();
+function recordDiagnosis() {
+  try {
+    fetch("https://emon-receiver.onrender.com/api/diagnosis", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        visitor_id: VISITOR_ID,
+        diagnosis_kind: "kaigo",
+        result_type: resultType,
+        answers: answers,
+        src: SRC
+      }),
+      keepalive: true
+    }).catch(() => {});
+  } catch (e) { /* 保存に失敗しても診断の表示は続ける */ }
+}
+
+function startQuiz() {
+  if (!started) { started = true; track("kaigo_start", {}); }
+  document.getElementById("screen-start").classList.add("hidden");
+  document.getElementById("screen-quiz").classList.remove("hidden");
+  showQuestion();
+}
+function showQuestion() {
+  document.getElementById("bar").style.width = (current / QUESTIONS.length * 100) + "%";
+  document.getElementById("qcount").textContent = "質問 " + (current + 1) + " / " + QUESTIONS.length;
+  document.getElementById("qtext").textContent = QUESTIONS[current];
+  const box = document.getElementById("choices");
+  box.innerHTML = "";
+  CHOICES.forEach(([score, text]) => {
+    const b = document.createElement("button");
+    b.className = "choice";
+    b.textContent = text;
+    b.onclick = () => {
+      answers.push(score);
+      current++;
+      if (current < QUESTIONS.length) { showQuestion(); } else { showResult(); }
+    };
+    box.appendChild(b);
+  });
+}
+// 判定：合計点の帯で4タイプに分ける（文章一式の採点表どおり）。
+function judgeType(score) {
+  if (score <= 7) return "A";
+  if (score <= 15) return "B";
+  if (score <= 23) return "C";
+  return "D";
+}
+
+// ===== シェア画像（Canvas 1200×630）の描画 =====
+function todayJp() {
+  const d = new Date();
+  return d.getFullYear() + "年" + (d.getMonth() + 1) + "月" + d.getDate() + "日";
+}
+function drawShareImage(typeName) {
+  const cv = document.getElementById("shareCanvas");
+  if (!cv || !cv.getContext) return;
+  const ctx = cv.getContext("2d");
+  const W = 1200, H = 630;
+  const grad = ctx.createLinearGradient(0, 0, 0, H);
+  grad.addColorStop(0, "#8a5426");
+  grad.addColorStop(0.55, "#c4742a");
+  grad.addColorStop(1, "#d9903f");
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, W, H);
+  let seed = 20261207;
+  const rand = () => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; };
+  for (let i = 0; i < 40; i++) {
+    const x = 40 + rand() * 1120, y = 30 + rand() * 570;
+    const r = 6 + rand() * 26, a = 0.04 + rand() * 0.08;
+    ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.fillStyle = "rgba(255,248,235," + a + ")";
+    ctx.fill();
+  }
+  ctx.strokeStyle = "rgba(255,248,235,0.9)"; ctx.lineWidth = 3; ctx.strokeRect(24, 24, W - 48, H - 48);
+  ctx.strokeStyle = "rgba(255,248,235,0.45)"; ctx.lineWidth = 1; ctx.strokeRect(36, 36, W - 72, H - 72);
+  const SANS = '"Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif';
+  ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  try { ctx.letterSpacing = "6px"; } catch (e) {}
+  ctx.fillStyle = "#fff8eb";
+  ctx.font = "bold 54px " + SANS;
+  ctx.fillText("介護のしんどさ診断", W / 2, 118);
+  try { ctx.letterSpacing = "2px"; } catch (e) {}
+  ctx.fillStyle = "#ffe9bd";
+  ctx.font = "26px " + SANS;
+  ctx.fillText("脳活呼吸メソッド", W / 2, 170);
+  ctx.strokeStyle = "rgba(255,248,235,0.8)"; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(W / 2 - 120, 205); ctx.lineTo(W / 2 + 120, 205); ctx.stroke();
+  ctx.fillStyle = "#ffe9bd";
+  ctx.font = "24px " + SANS;
+  ctx.fillText("あなたの介護のしんどさは", W / 2, 256);
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "bold 40px " + SANS;
+  ctx.fillText(typeName, W / 2, 330);
+  ctx.fillStyle = "rgba(255,248,235,0.75)";
+  ctx.font = "24px " + SANS;
+  ctx.fillText(todayJp(), W / 2, 480);
+  ctx.fillStyle = "#fff8eb";
+  ctx.font = "24px " + SANS;
+  ctx.fillText("えもん（笑門）ひろし｜脳活呼吸メソッド", W / 2, 540);
+}
+function downloadShareImage() {
+  const cv = document.getElementById("shareCanvas");
+  if (!cv) return;
+  const name = "emon-kaigo-" + new Date().toISOString().slice(0, 10) + ".png";
+  if (cv.toBlob) {
+    cv.toBlob((blob) => {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = name;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+    }, "image/png");
+  } else {
+    const a = document.createElement("a");
+    a.href = cv.toDataURL("image/png");
+    a.download = name;
+    a.click();
+  }
+}
+function shareOnX() {
+  const r = RESULTS[resultType];
+  const text = "介護のしんどさ診断で、私は「" + r.name + "」でした。";
+  const url = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(text)
+    + "&url=" + encodeURIComponent("https://mirai-sensei.github.io/shindan/kaigo/");
+  window.open(url, "_blank", "noopener");
+}
+function showResult() {
+  document.getElementById("screen-quiz").classList.add("hidden");
+  document.getElementById("screen-result").classList.remove("hidden");
+  totalScore = answers.reduce((a, b) => a + b, 0);
+  resultType = judgeType(totalScore);
+  recordDiagnosis();
+  document.getElementById("mf-src").value = SRC;
+  document.getElementById("mf-type").value = resultType;
+  const r = RESULTS[resultType];
+  document.getElementById("rtype").textContent = r.name;
+  document.getElementById("rscore").textContent = "合計 " + totalScore + "点（30点中）";
+  document.getElementById("rbody").textContent = r.body;
+  document.getElementById("rbreath").textContent = r.breath;
+  track("kaigo_complete", { result_type: resultType });
+  document.getElementById("linebtn").onclick = () => track("kaigo_line_click", { result_type: resultType });
+  drawShareImage(r.name);
+}
+
+// ===== メール登録フォームの送信処理（受け皿 POST /api/register） =====
+document.getElementById("mailform").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const fd = new FormData(e.target);
+  const payload = Object.fromEntries(fd.entries());
+  payload.consent_benefit = fd.get("consent_benefit") ? "1" : "";
+  payload.consent_newsletter = fd.get("consent_newsletter") ? "1" : "";
+  payload.visitor_id = VISITOR_ID;
+  const msg = document.getElementById("mf-msg");
+  try {
+    const res = await fetch("https://emon-receiver.onrender.com/api/register", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+    const data = await res.json();
+    if (data.ok) {
+      track("kaigo_mail_register", { result_type: payload.result_type });
+      msg.textContent = "ありがとうございます。特典『ため息を「ほっ」に変える、5つの呼吸の処方箋』をお届けしました（メールが届くまで、少し時間がかかる場合があります）。届かない場合は、迷惑メールフォルダもご確認ください。";
+      e.target.querySelector("button").disabled = true;
+    } else {
+      msg.textContent = data.error || "登録できませんでした。";
+    }
+  } catch (err) {
+    msg.textContent = "通信に失敗しました。時間をおいてお試しください。";
+  }
+});
+</script>
+</body>
+</html>
