@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>今の二人の「心の距離」30秒診断｜タクスー霊視 みらい先生</title>
+<meta name="description" content="彼との距離が前より遠くなった気がする。3つの質問で、あなたの心の中で二人の距離がどう見えているかを眺める、30秒の見立て診断です。">
+<!--
+今の二人の「心の距離」30秒診断 実装メモ（2026-12-07）
+
+■ 経緯と文章の正本
+2026-12-06にagyが作った企画案（3問3択・結果3タイプ・LINEでタイプ名を送ると読み解きが届く案内）の
+骨子に沿って再構成し、設計文を ~/workspace/goals/3-100/hidden_files/shindan-work-2026-12-07/kyori_design.md に置いた。
+一次検品（agy経路・2026-12-07）の指摘8件のうち7件を反映済み。特典名は本人が決めた正本のため変更していない。
+
+■ 形式
+追いかけタイプ診断（oikake）と同じ作り。選んだ内容はどこにも送信されない。
+結果の最後はLINE登録への案内（キーワード「距離○」）。
+-->
+<style>
+  :root{
+    --bg:#fdf7f4;
+    --card:#ffffff;
+    --ink:#3a3230;
+    --sub:#8a7a74;
+    --accent:#d6336c;
+    --accent-soft:#fdeef2;
+    --line:#f3d9de;
+    --gold:#b98a2f;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",YuGothic,"Noto Sans JP",sans-serif;
+    font-size:17px;
+    line-height:1.8;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:640px;margin:0 auto;padding:24px 16px 56px;}
+  header.top{text-align:center;padding:24px 0 8px;}
+  .brand{color:var(--gold);letter-spacing:.35em;font-size:13px;}
+  h1{font-size:26px;margin:10px 0 6px;font-weight:600;letter-spacing:.06em;}
+  .lead{color:var(--sub);font-size:15px;margin:0 auto;max-width:32em;}
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:22px 18px;
+    margin:20px 0;
+    box-shadow:0 2px 10px rgba(214,51,108,.05);
+  }
+  h2{font-size:19px;margin:0 0 6px;font-weight:600;}
+  .note{color:var(--sub);font-size:14px;margin:4px 0 12px;}
+  .q{margin:0 0 18px;}
+  .q:last-child{margin-bottom:4px;}
+  .q p{margin:0 0 6px;font-size:15px;}
+  .q .qnum{color:var(--accent);font-weight:600;}
+  .opts{display:flex;gap:8px;flex-wrap:wrap;}
+  .obtn{
+    flex:1;min-width:140px;appearance:none;border:1px solid var(--line);background:#fff;
+    border-radius:12px;padding:10px;cursor:pointer;font-size:14px;color:var(--ink);font-family:inherit;
+    text-align:left;line-height:1.5;
+  }
+  .obtn.sel{border-color:var(--accent);background:var(--accent-soft);}
+  .go{
+    display:block;width:100%;margin:22px 0 0;padding:16px;border:none;border-radius:999px;
+    background:var(--accent);color:#fff;font-size:18px;cursor:pointer;font-family:inherit;letter-spacing:.08em;
+  }
+  .go:disabled{background:#e5c9d1;cursor:default;}
+  .err{color:var(--accent);font-size:14px;text-align:center;min-height:1.5em;margin:8px 0 0;}
+  .result{display:none;}
+  .type-head{text-align:center;}
+  .type-label{color:var(--sub);font-size:14px;letter-spacing:.2em;}
+  .type-name{font-size:28px;line-height:1.4;color:var(--accent);font-weight:600;margin:6px 0 2px;}
+  .type-sub{color:var(--sub);font-size:14px;}
+  .sec{margin-top:18px;}
+  .sec h3{
+    font-size:16px;margin:0 0 4px;font-weight:600;color:var(--ink);
+    border-left:4px solid var(--accent);padding-left:10px;
+  }
+  .sec p{margin:0;}
+  .locked{
+    margin-top:18px;background:#faf5f2;border:1px dashed var(--line);border-radius:14px;padding:14px 16px;
+  }
+  .locked .ltitle{font-size:14px;color:var(--sub);margin:0 0 6px;}
+  .locked ul{margin:0;padding-left:1.2em;color:var(--sub);font-size:15px;}
+  .meyasu{font-size:13px;color:var(--sub);border-top:1px dashed var(--line);padding-top:10px;margin-top:18px;}
+  .again{display:block;margin:18px auto 0;background:none;border:none;color:var(--sub);
+    text-decoration:underline;cursor:pointer;font-size:15px;font-family:inherit;}
+  .sharebox{
+    background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 18px;margin:20px 0;text-align:center;
+  }
+  .sharebox h2{font-size:17px;}
+  .sharebtns{display:flex;gap:10px;justify-content:center;margin-top:12px;flex-wrap:wrap;}
+  .sharebtn{
+    display:inline-block;text-decoration:none;padding:12px 26px;border-radius:999px;font-size:15px;color:#fff;letter-spacing:.05em;
+  }
+  .sharebtn.x{background:#000;}
+  .sharebtn.threads{background:#333;}
+  .linebox{
+    background:#f2fbf3;border:1px solid #cfe8cf;border-radius:18px;padding:22px 18px;margin:20px 0;text-align:center;
+  }
+  .linebox h2{color:#2e7d32;}
+  .linebtn{
+    display:inline-block;margin-top:10px;background:#06c755;color:#fff;text-decoration:none;
+    padding:14px 34px;border-radius:999px;font-size:17px;letter-spacing:.05em;
+  }
+  .lineid{color:var(--sub);font-size:14px;margin-top:10px;}
+  .paidbox{
+    background:#fffdf6;border:1px solid #eadfc2;border-radius:18px;padding:22px 18px;margin:20px 0;
+  }
+  .paidbox h2{font-size:17px;color:var(--gold);}
+  .paiditem{margin-top:12px;}
+  .paiditem .pname{font-weight:600;}
+  .paiditem .pdesc{color:var(--sub);font-size:14px;margin:2px 0 0;}
+  .paidbtn{
+    display:inline-block;margin-top:6px;color:var(--gold);border:1px solid var(--gold);background:#fff;
+    text-decoration:none;padding:8px 22px;border-radius:999px;font-size:14px;
+  }
+  footer{text-align:center;color:var(--sub);font-size:13px;margin-top:28px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="brand">― 診 断 ―</div>
+    <h1>今の二人の「心の距離」30秒診断</h1>
+    <p class="lead">彼との距離が、前より遠くなった気がする。<br>
+    その感じ方にも、あなたの心の働きが出ます。これは彼との距離を測る診断ではなく、あなたの心の中で距離がどう見えているかを、そっと眺めるための診断です。</p>
+  </header>
+
+  <div class="card">
+    <p style="margin:0;">この診断は<strong>無料</strong>です。<strong>登録なしで、結果の入口まで見られます</strong>。3つの質問、約30秒です。</p>
+    <p class="note" style="margin-bottom:0;">選んだ内容がどこかへ送信されることはありません。結果は、あなたの答え方から見立てた心の距離の傾向です。彼との関係を決めつけるものではありません。</p>
+  </div>
+
+  <div class="card">
+    <h2>あなたの心の距離</h2>
+    <p class="note">今の様子に、いちばん近いものを選んでください。全3問です。</p>
+    <div id="questions"></div>
+    <button type="button" class="go" id="go" disabled>私の心の距離を見る</button>
+    <p class="err" id="err"></p>
+  </div>
+
+  <div class="card result" id="result">
+    <div class="type-head">
+      <div class="type-label">あ な た の 心 の 距 離</div>
+      <div class="type-name" id="typeName"></div>
+      <div class="type-sub" id="typeSub"></div>
+    </div>
+    <div class="sec">
+      <h3>あなたの心の働き（見立て）</h3>
+      <p id="spec"></p>
+    </div>
+    <div class="sec">
+      <h3>まず試せる一歩</h3>
+      <p id="step"></p>
+    </div>
+    <div class="locked">
+      <p class="ltitle">この先は、LINEでお届けします</p>
+      <ul>
+        <li>あなたのタイプから見た、二人の距離の読み解き</li>
+        <li>距離が縮まる夜と、広がる夜の違い</li>
+        <li>タイプ別の、次に送る一言の考え方</li>
+        <li>特典『彼の沈黙の本音と、あなたが送る一言』</li>
+      </ul>
+    </div>
+    <p class="meyasu">この結果は、答え方から見立てた心の距離の傾向です。彼の気持ちを断定するものではありません。眺める材料にしてください。</p>
+    <button type="button" class="again" id="again">答え直す</button>
+  </div>
+
+  <div class="sharebox" id="share" style="display:none;">
+    <h2>結果を、シェアできます</h2>
+    <p class="note" style="margin-bottom:0;">タイプ名と一言を入れた文案を用意しました。そのまま投稿できます。</p>
+    <div class="sharebtns">
+      <a class="sharebtn x" id="shareX" href="#" target="_blank" rel="noopener">Xでシェア</a>
+      <a class="sharebtn threads" id="shareThreads" href="#" target="_blank" rel="noopener">Threadsでシェア</a>
+    </div>
+  </div>
+
+  <div class="linebox" id="line" style="display:none;">
+    <h2>続きは、LINEで受け取れます</h2>
+    <p style="margin:6px 0 0;">あなたのタイプの<strong>深掘り読み解きと特典</strong>を、LINEでお送りします。</p>
+    <p style="margin:10px 0 0;">LINEで友だち追加をして、<span id="lineKeyword">「距離○」</span>と送ってください。</p>
+    <p class="note">登録の流れの中で、メールアドレスの登録も一緒に済ませられます。深掘りと特典は、メールでもお受け取りいただけます。</p>
+    <a class="linebtn" href="https://line.me/R/ti/p/@936usuae" target="_blank" rel="noopener">LINEで友だち追加する</a>
+    <div class="lineid">LINE @936usuae（タクスー霊視 みらい先生）</div>
+  </div>
+
+  <div class="paidbox" id="paid" style="display:none;">
+    <h2>もっと深く知りたい方へ</h2>
+    <p class="note" style="margin-bottom:0;">診断は見立てです。あなたの状況に合わせて、もっと詳しく知りたい方には、こちらもあります。急がなくて大丈夫です。</p>
+    <div class="paiditem">
+      <div class="pname">ひとことメール鑑定（ココナラ）</div>
+      <p class="pdesc">彼のことで気になることを一つ、メールでお答えします。1,000円。</p>
+      <a class="paidbtn" href="https://coconala.com/services/4532594" target="_blank" rel="noopener">ココナラで見る</a>
+    </div>
+    <div class="paiditem">
+      <div class="pname">相談室だより（メンバーシップ）</div>
+      <p class="pdesc">同じ悩みを持つ方々とゆるくつながる、月980円の便りです。</p>
+      <a class="paidbtn" href="https://note.com/miraisensei/membership" target="_blank" rel="noopener">noteで見る</a>
+    </div>
+  </div>
+
+  <footer>
+    タクスー霊視 みらい先生｜霊視歴40年<br>
+    診断は「見立て」です。相手の気持ちを断定するものではありません。
+  </footer>
+
+</div>
+
+<script>
+"use strict";
+
+/* 質問：opts は [加点先タイプ, 選択肢文] の組 */
+var QUESTIONS = [
+  { q:"彼との連絡について、いちばん近いものは？", opts:[
+    [1,"連絡は普通にあるのに、気持ちだけが置いていかれる気がする"],
+    [2,"連絡の頻度や温度が、前より下がった気がする"],
+    [3,"連絡そのものが、ほとんど途絶えている"]
+  ]},
+  { q:"彼のことを考えるとき、頭に浮かぶのは？", opts:[
+    [1,"「嫌われたのかな」と、自分のせいにしてしまう"],
+    [2,"彼の事情を想像して、「何かあったのかも」と考える"],
+    [3,"「このまま終わるのかな」と、悪い予感ばかりが浮かぶ"]
+  ]},
+  { q:"今のあなたが、いちばん知りたいのは？", opts:[
+    [1,"私の不安が、思い過ごしなのかどうか"],
+    [2,"今の彼の、本当の気持ち"],
+    [3,"二人が、まだつながっていると言えるのか"]
+  ]}
+];
+
+var TYPES = {
+  1:{ no:1, name:"不安が広げて見せる距離",
+    spec:"連絡自体は続いているのに遠く感じてしまうのは、大切な相手だからこそ不安がふくらみ、心の中で距離が大きく見えやすくなっている状態です。今は、二人の関係そのものより、心のざわつきが先に立っているように見受けられます。",
+    step:"不安が膨らんだら、「今、分かっている事実」と「想像」を分けて、紙に書いてみてください。事実の側は、思っているより静かなことが多いものです。",
+    share:"連絡はあるのに、不安が距離を広げて見せている" },
+  2:{ no:2, name:"温度の変化が作る距離",
+    spec:"やり取りの温度にある小さな変化が重なり、少しずつ距離を感じるようになっているようです。関係が大きく崩れたと決めつける段階ではないとしても、「前とは少し違う」という違和感を、あなたの考えすぎと片づける必要はありません。",
+    step:"温度を確かめようとして立て続けに送る前に、「最近どうしてる？」とだけ聞ける、軽い一通の形を用意してみてください。様子をそっとうかがう一通と、不安から重ねてしまう連絡は、別のものとして考えてみてください。",
+    share:"小さな温度の変化から、少しずつ距離を感じるようになっている" },
+  3:{ no:3, name:"連絡の空白が作る距離",
+    spec:"連絡が途絶えている時間が長くなり、彼の様子そのものが見えなくなっている時期といえます。距離が分からないこと自体が、いちばんつらい状態です。見えない相手の様子を、想像だけで埋めようとして疲れてしまいます。",
+    step:"彼の様子を確かめる行動の前に、まず「待つ時間の区切り」を自分で決めてみてください。区切りを持っておくと、見えない時間を抱える負担が少し和らぎやすくなります。",
+    share:"連絡が途絶えて、距離の測り方自体が分からなくなっている" }
+};
+
+function judge(answers){
+  var score = {1:0, 2:0, 3:0};
+  answers.forEach(function(t){ if(t) score[t]++; });
+  var max = Math.max(score[1], score[2], score[3]);
+  var tied = [1,2,3].filter(function(t){ return score[t] === max; });
+  if(tied.length === 1) return TYPES[tied[0]];
+  if(tied.indexOf(answers[0]) >= 0) return TYPES[answers[0]];
+  return TYPES[tied[0]];
+}
+
+function buildQuestions(boxId, questions, answers, onChange){
+  var box = document.getElementById(boxId);
+  questions.forEach(function(item, qi){
+    var div = document.createElement("div");
+    div.className = "q";
+    var p = document.createElement("p");
+    p.innerHTML = '<span class="qnum">Q' + (qi + 1) + "．</span>";
+    p.appendChild(document.createTextNode(item.q));
+    div.appendChild(p);
+    var opts = document.createElement("div");
+    opts.className = "opts";
+    item.opts.forEach(function(o){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "obtn";
+      b.textContent = o[1];
+      b.addEventListener("click", function(){
+        answers[qi] = o[0];
+        var sib = opts.querySelectorAll(".obtn");
+        for(var i=0;i<sib.length;i++) sib[i].classList.remove("sel");
+        b.classList.add("sel");
+        onChange();
+      });
+      opts.appendChild(b);
+    });
+    div.appendChild(opts);
+    box.appendChild(div);
+  });
+}
+
+function setShare(text){
+  var enc = encodeURIComponent(text);
+  document.getElementById("shareX").href = "https://twitter.com/intent/tweet?text=" + enc;
+  document.getElementById("shareThreads").href = "https://www.threads.net/intent/post?text=" + enc;
+}
+
+var answers = [null,null,null];
+buildQuestions("questions", QUESTIONS, answers, function(){
+  document.getElementById("go").disabled = !answers.every(function(x){ return x !== null; });
+  document.getElementById("err").textContent = "";
+});
+document.getElementById("go").addEventListener("click", function(){
+  if(!answers.every(function(x){ return x !== null; })){
+    document.getElementById("err").textContent = "全3問に答えてください。";
+    return;
+  }
+  var t = judge(answers);
+  document.getElementById("typeName").textContent = t.name;
+  document.getElementById("typeSub").textContent = "心の距離 タイプ" + t.no + " ／ 全3タイプ";
+  document.getElementById("spec").textContent = t.spec;
+  document.getElementById("step").textContent = t.step;
+  document.getElementById("lineKeyword").textContent = "「距離" + t.no + "」";
+  setShare("今の二人の「心の距離」30秒診断、私の結果は『" + t.name + "』でした。" + t.share + "タイプでした。 #心の距離診断");
+  var result = document.getElementById("result");
+  result.style.display = "block";
+  document.getElementById("share").style.display = "block";
+  document.getElementById("line").style.display = "block";
+  document.getElementById("paid").style.display = "block";
+  result.scrollIntoView({behavior:"smooth", block:"start"});
+});
+document.getElementById("again").addEventListener("click", function(){
+  document.getElementById("result").style.display = "none";
+  document.getElementById("share").style.display = "none";
+  document.getElementById("line").style.display = "none";
+  document.getElementById("paid").style.display = "none";
+  window.scrollTo({top:0, behavior:"smooth"});
+});
+</script>
+</body>
+</html>
