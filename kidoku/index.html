@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>既読スルー耐性診断｜タクスー霊視 みらい先生</title>
+<meta name="description" content="既読はついたのに返事が来ない。そんなときのあなたの反応の仕方を、10の質問から見つめる無料診断です。">
+<style>
+  :root{
+    --bg:#fdf7f4;
+    --card:#ffffff;
+    --ink:#3a3230;
+    --sub:#8a7a74;
+    --accent:#d6336c;
+    --accent-soft:#fdeef2;
+    --line:#f3d9de;
+    --gold:#b98a2f;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",YuGothic,"Noto Sans JP",sans-serif;
+    font-size:17px;
+    line-height:1.8;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:640px;margin:0 auto;padding:24px 16px 56px;}
+  header.top{text-align:center;padding:24px 0 8px;}
+  .brand{color:var(--gold);letter-spacing:.35em;font-size:13px;}
+  h1{font-size:27px;margin:10px 0 6px;font-weight:600;letter-spacing:.06em;}
+  .lead{color:var(--sub);font-size:15px;margin:0 auto;max-width:32em;}
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:22px 18px;
+    margin:20px 0;
+    box-shadow:0 2px 10px rgba(214,51,108,.05);
+  }
+  h2{font-size:19px;margin:0 0 6px;font-weight:600;}
+  .note{color:var(--sub);font-size:14px;margin:4px 0 12px;}
+  /* 質問 */
+  .q{margin:0 0 18px;}
+  .q:last-child{margin-bottom:4px;}
+  .q p{margin:0 0 6px;font-size:15px;}
+  .q .qnum{color:var(--accent);font-weight:600;}
+  .opts{display:flex;gap:8px;flex-wrap:wrap;}
+  .obtn{
+    flex:1;min-width:140px;appearance:none;border:1px solid var(--line);background:#fff;
+    border-radius:12px;padding:10px;cursor:pointer;font-size:14px;color:var(--ink);font-family:inherit;
+    text-align:left;line-height:1.5;
+  }
+  .obtn.sel{border-color:var(--accent);background:var(--accent-soft);}
+  .go{
+    display:block;width:100%;margin:22px 0 0;padding:16px;border:none;border-radius:999px;
+    background:var(--accent);color:#fff;font-size:18px;cursor:pointer;font-family:inherit;letter-spacing:.08em;
+  }
+  .go:disabled{background:#e5c9d1;cursor:default;}
+  .err{color:var(--accent);font-size:14px;text-align:center;min-height:1.5em;margin:8px 0 0;}
+  /* 結果 */
+  .result{display:none;}
+  .type-head{text-align:center;}
+  .type-label{color:var(--sub);font-size:14px;letter-spacing:.2em;}
+  .type-name{font-size:30px;line-height:1.4;color:var(--accent);font-weight:600;margin:6px 0 2px;}
+  .type-sub{color:var(--sub);font-size:14px;}
+  .sec{margin-top:18px;}
+  .sec p{margin:0;}
+  .again{display:block;margin:18px auto 0;background:none;border:none;color:var(--sub);
+    text-decoration:underline;cursor:pointer;font-size:15px;font-family:inherit;}
+  /* LINE */
+  .linebox{
+    background:#f2fbf3;border:1px solid #cfe8cf;border-radius:18px;padding:22px 18px;margin:20px 0;text-align:center;
+  }
+  .linebox h2{color:#2e7d32;}
+  .linebox p{text-align:left;}
+  .linebtn{
+    display:inline-block;margin-top:10px;background:#06c755;color:#fff;text-decoration:none;
+    padding:14px 34px;border-radius:999px;font-size:17px;letter-spacing:.05em;
+  }
+  .lineid{color:var(--sub);font-size:14px;margin-top:10px;}
+  footer{text-align:center;color:var(--sub);font-size:13px;margin-top:28px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="brand">― 診 断 ―</div>
+    <h1>既読スルー耐性診断</h1>
+    <p class="lead">既読はついたのに、返事が来ない。そんな時間が続くと、画面を見るたびに気持ちがざわついてしまうことはありませんか。</p>
+  </header>
+
+  <div class="card">
+    <p style="margin:0;">この診断では、既読スルーされたときのあなたの反応の仕方を、10の質問から見つめます。</p>
+    <p style="margin:8px 0 0;">結果は、あなたの気持ちの傾向を知るためのものです。彼の気持ちを決めつけるものではありません。</p>
+    <p class="note" style="margin-bottom:0;">考え込まず、今の気持ちにいちばん近いものを選んでみてください。選んだ内容がどこかへ送信されることはありません。</p>
+  </div>
+
+  <div class="card">
+    <h2>あなたの既読スルー耐性</h2>
+    <p class="note">今の気持ちにいちばん近いものを選んでください。全10問です。</p>
+    <div id="questions"></div>
+    <button type="button" class="go" id="go" disabled>私のタイプを見る</button>
+    <p class="err" id="err"></p>
+  </div>
+
+  <div class="card result" id="result">
+    <div class="type-head">
+      <div class="type-label">あ な た の タ イ プ</div>
+      <div class="type-name" id="typeName"></div>
+      <div class="type-sub" id="typeSub"></div>
+    </div>
+    <div class="sec">
+      <p id="spec"></p>
+    </div>
+    <button type="button" class="again" id="again">答え直す</button>
+  </div>
+
+  <div class="linebox" id="line" style="display:none;">
+    <h2>無料特典のご案内</h2>
+    <p>診断の結果はいかがでしたか。返事を待つあいだの不安な気持ちは、あなただけのものではありません。</p>
+    <p>みらい先生の公式LINEにご登録いただいた方へ、無料特典『彼の沈黙の本音と、あなたが送る一言』をお渡ししています。彼の沈黙の裏側にある気持ちの見立てと、あなたが送る一言のヒントをまとめたものです。ご登録は下のボタンからどうぞ。</p>
+    <p>みらい先生は霊視歴40年、累計3,200件以上のお申し込みをいただいてきました。</p>
+    <p>診断の結果は、あなたの気持ちの傾向を示すもので、彼の気持ちや今後を約束するものではありません。</p>
+    <a class="linebtn" href="https://line.me/R/ti/p/@936usuae" target="_blank" rel="noopener">LINEで友だち追加する</a>
+    <div class="lineid">LINE @936usuae（タクスー霊視 みらい先生）</div>
+  </div>
+
+  <footer>
+    タクスー霊視 みらい先生｜霊視歴40年<br>
+    診断は「見立て」です。相手の気持ちを断定するものではありません。
+  </footer>
+
+</div>
+
+<script>
+"use strict";
+
+/* 質問：opts は [点数, 選択肢文] の組。表示時に質問ごとに並びを混ぜる */
+var QUESTIONS = [
+  { q:"既読がついて、1時間たっても返事がないとき、まず何をしますか？", opts:[
+    [4,"画面をもう一度開いて、既読の時刻を確かめてしまう"],
+    [3,"「何かあったのかな」と、彼の様子をあれこれ想像してしまう"],
+    [2,"「忙しいのだろう」と自分に言い聞かせて、画面を閉じる"],
+    [1,"返事を待つのはやめて、自分の用事へ気持ちを切り替える"]
+  ]},
+  { q:"「既読」の文字を見た瞬間、どんな気持ちになりやすいですか？", opts:[
+    [4,"「読んでくれた」とほっとする反面、返事が気になって落ち着かない"],
+    [3,"「どう思ったのだろう」と、彼の受け取り方を考え込んでしまう"],
+    [2,"「返事はあとで来るはず」と、気にしないようにする"],
+    [1,"読んでくれたことはうれしいが、返事は急がないと思う"]
+  ]},
+  { q:"返事が来ない夜、寝る前に画面を見てしまう回数はどれに近いですか？", opts:[
+    [4,"気づくと何度も開いてしまう"],
+    [3,"2〜3回は開いてしまう"],
+    [2,"1回だけ開いて、あとは我慢する"],
+    [1,"ほとんど開かない"]
+  ]},
+  { q:"送ったメッセージを読み返してしまうのは、どんなときですか？", opts:[
+    [4,"「変なことを書かなかったかな」と不安になったとき"],
+    [3,"彼の返事の遅さの理由を、自分の文面の中に探してしまうとき"],
+    [2,"特に理由はないが、なんとなく開いてしまうとき"],
+    [1,"読み返すことは、ほとんどない"]
+  ]},
+  { q:"返事が遅い理由を考えるとき、頭に浮かびやすいのはどれですか？", opts:[
+    [4,"「何かあったのでは」と、心配が先に立つ"],
+    [3,"「怒らせたのかもしれない」と、自分の言動を振り返ってしまう"],
+    [2,"「忙しいだけ」と理由をつけて、自分を納得させようとする"],
+    [1,"「彼の都合がある」と、割り切って考える"]
+  ]},
+  { q:"既読スルーが続いた翌日、彼と連絡を取るとき、どうしますか？", opts:[
+    [4,"すぐに「昨日はどうしたの」と確かめる"],
+    [3,"何を送るか、言葉を何度も考え直す"],
+    [2,"気にしていないふりをして、ふだんどおりに送る"],
+    [1,"少し間を置いてから、自分のタイミングで送る"]
+  ]},
+  { q:"友人に「返事が来ない」と相談するとしたら、どんなふうに話しますか？", opts:[
+    [4,"「どうしたらいいと思う？」と、すぐに意見を聞きたくなる"],
+    [3,"彼の言動を細かく話して、一緒に考えてもらいたくなる"],
+    [2,"「大したことないよ」と笑って話すが、本当は気になっている"],
+    [1,"相談する前に、まず自分ひとりで気持ちを整理する"]
+  ]},
+  { q:"既読スルーの日、自分の1日はどうなりやすいですか？", opts:[
+    [4,"画面が気になって、ほかのことが手につきにくくなる"],
+    [3,"頭の中で彼のことを考え続けて、気持ちが疲れてしまう"],
+    [2,"平気なふりをしているうちに、なんとなく1日が過ぎる"],
+    [1,"自分の予定を優先して、気持ちを切り替えられる"]
+  ]},
+  { q:"「返事が来ない＝嫌われた」と感じてしまうのは、どんなときですか？", opts:[
+    [4,"既読のまま半日以上たったとき"],
+    [3,"返事が来ても、素っ気ない言葉が続いたとき"],
+    [2,"気のせいだと分かっていても、ふと不安になるとき"],
+    [1,"返事の速さと気持ちは別ものだと思うので、あまり感じない"]
+  ]},
+  { q:"次に送るメッセージは、どんなふうに書くことが多いですか？", opts:[
+    [4,"「早く返事がほしい」と、つい催促するような文面にする"],
+    [3,"重くならない言い方を、長い時間かけて考える"],
+    [2,"軽い話題を選んで、気にしていないように見せる"],
+    [1,"自分の伝えたいことを、落ち着いて短くまとめる"]
+  ]}
+];
+
+var TYPES = {
+  A:{ key:"A", name:"すぐに確かめたくなるタイプ",
+    text:"あなたは、既読スルーが続くと、いてもたってもいられず、すぐに確かめたくなる傾向があります。返事が来ない時間が長くなるほど画面を開く回数が増え、「何かあったのでは」「嫌われたのでは」と心配がふくらんでしまうかもしれません。相手の気持ちが分からないまま待つことが苦手で、早くはっきりさせたい気持ちが強くなることもあるでしょう。確かめたくなるのは、相手を大切に思っているからこその反応ともいえます。ただ、確かめる言葉が催促のように伝わってしまうと、相手が返事をしづらくなることもあります。返事を待つあいだは、まず自分の呼吸を整える小さな時間を取ってみてください。画面を閉じて、お茶を一口飲むだけでもかまいません。気持ちが少し落ち着いてから送る一言は、相手にもやさしく伝わりやすい傾向があります。焦る気持ちを責めずに、「今は確かめたくなっているな」と自分の気持ちに気づくことから始めてみてください。返事が届いたときは、待っていた時間の分だけほっとして、すぐに返事を書きたくなるかもしれません。そんなときは、届いた言葉を一度だけ読み返してから、落ち着いて書き始めてみてください。急いで書くほど言葉が短くなりがちです。相手の言葉をゆっくり受け取ることで、やり取りが落ち着く傾向があります。" },
+  B:{ key:"B", name:"考えすぎてしまうタイプ",
+    text:"あなたは、既読スルーが続くと、相手の気持ちや自分の言動をあれこれと考え込んでしまう傾向があります。「あの言葉は重かっただろうか」「怒らせてしまったのでは」と、送った文面を何度も読み返してしまうかもしれません。考えるほどに不安が大きくなり、夜になっても頭の中が静まらないこともあるでしょう。考えすぎてしまうのは、相手を思いやる気持ちが強いからこその反応ともいえます。ただ、相手の気持ちは画面の向こう側にあり、考えても答えが出ないこともあります。考えがぐるぐると回り始めたら、「今は考えすぎているな」と気づくだけで、気持ちが少し軽くなる傾向があります。気づいたら画面を閉じて、今日あった小さな出来事をひとつだけ思い出してみてください。部屋を移る、窓を開けるなど、いる場所を少しだけ変えてみることでも、気持ちがやわらぐ傾向があります。また、考えすぎてしまう夜は、眠る前に今日の出来事を紙に一行だけ書いてみるのもひとつの方法です。書くことで頭の中の考えが外に出て、気持ちが少し整理される傾向があります。すべてを解決しようとせず、「今はここまで」と区切ることも大切です。考えすぎる自分を責めるのではなく、ていねいに考えられる自分として受け止めてみてください。" },
+  C:{ key:"C", name:"平気なふりをしてしまうタイプ",
+    text:"あなたは、既読スルーが続いても、「大したことない」と平気なふりをしてしまう傾向があります。友人の前では笑って話せるのに、ひとりになると画面が気になってしまうかもしれません。気にしていないように見せることで、自分や彼を守ろうとしていることもあるでしょう。平気なふりができるのは、気持ちを整える力があるからこそかもしれません。ただ、ふりを続けているうちに、本当の気持ちがどこにあるのか分からなくなることもあります。「本当は少し寂しい」と、自分だけにそっと認めてみてください。認めることは弱さではなく、自分の気持ちを大切にする第一歩になります。平気なふりをしていると、周りの人は「大丈夫なんだ」と受け取ってしまい、声をかけづらくなることもあります。無理に平気を装わずにいられる人がひとりでもいると、気持ちはずいぶん楽になる傾向があります。信頼できる人にだけ「実は少し気になっている」と打ち明けてみてください。言葉にしてみることで、自分でも本当の気持ちに気づけることもあります。" },
+  D:{ key:"D", name:"距離を置いて守るタイプ",
+    text:"あなたは、既読スルーが続いても、少し距離を置いて自分の気持ちを守る傾向があります。返事の速さと相手の気持ちは別ものだと考え、自分の予定や時間を大切にできる方かもしれません。待つあいだも自分のペースを保てるのは、気持ちの整え方が身についているからこそでしょう。ただ、距離を置くことが習慣になると、相手に「興味がないのかな」と伝わってしまうこともあります。自分の気持ちを守りながら、相手への関心を小さな一言で伝えてみるのもひとつの方法です。たとえば「返事は急がないよ」と添えるだけで、相手も返事をしやすくなる傾向があります。距離を置くことと、気持ちを伝えることは両立させることもできます。自分の時間を大切にしながら、相手とのやり取りも少しずつ育ててみてください。また、距離を置くことが上手なあなたは、相手の返事を待つあいだに自分の楽しみを増やすこともできます。好きなことや、会いたい人に会う時間を先に決めておくと、画面を見る回数が自然に減る傾向があります。待つ時間を自分のための時間に変えることで、相手への気持ちも穏やかに保てることもあります。" }
+};
+
+function judge(total){
+  if(total >= 34) return TYPES.A;
+  if(total >= 26) return TYPES.B;
+  if(total >= 18) return TYPES.C;
+  return TYPES.D;
+}
+
+function shuffled(arr){
+  var a = arr.slice();
+  for(var i = a.length - 1; i > 0; i--){
+    var j = Math.floor(Math.random() * (i + 1));
+    var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+  }
+  return a;
+}
+
+function buildQuestions(boxId, questions, answers, onChange){
+  var box = document.getElementById(boxId);
+  questions.forEach(function(item, qi){
+    var div = document.createElement("div");
+    div.className = "q";
+    var p = document.createElement("p");
+    p.innerHTML = '<span class="qnum">Q' + (qi + 1) + "．</span>";
+    p.appendChild(document.createTextNode(item.q));
+    div.appendChild(p);
+    var opts = document.createElement("div");
+    opts.className = "opts";
+    shuffled(item.opts).forEach(function(o){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "obtn";
+      b.textContent = o[1];
+      b.addEventListener("click", function(){
+        answers[qi] = o[0];
+        var sib = opts.querySelectorAll(".obtn");
+        for(var i=0;i<sib.length;i++) sib[i].classList.remove("sel");
+        b.classList.add("sel");
+        onChange();
+      });
+      opts.appendChild(b);
+    });
+    div.appendChild(opts);
+    box.appendChild(div);
+  });
+}
+
+var answers = [null,null,null,null,null,null,null,null,null,null];
+buildQuestions("questions", QUESTIONS, answers, function(){
+  document.getElementById("go").disabled = !answers.every(function(x){ return x !== null; });
+  document.getElementById("err").textContent = "";
+});
+document.getElementById("go").addEventListener("click", function(){
+  if(!answers.every(function(x){ return x !== null; })){
+    document.getElementById("err").textContent = "全10問に答えてください。";
+    return;
+  }
+  var total = answers.reduce(function(s, x){ return s + x; }, 0);
+  var t = judge(total);
+  document.getElementById("typeName").textContent = t.name;
+  document.getElementById("typeSub").textContent = "タイプ " + t.key + " ／ 全4タイプ";
+  document.getElementById("spec").textContent = t.text;
+  var result = document.getElementById("result");
+  result.style.display = "block";
+  document.getElementById("line").style.display = "block";
+  result.scrollIntoView({behavior:"smooth", block:"start"});
+});
+document.getElementById("again").addEventListener("click", function(){
+  document.getElementById("result").style.display = "none";
+  document.getElementById("line").style.display = "none";
+  window.scrollTo({top:0, behavior:"smooth"});
+});
+</script>
+</body>
+</html>
