@@ -73,6 +73,17 @@
   .linebox{
     background:#f2fbf3;border:1px solid #cfe8cf;border-radius:18px;padding:22px 18px;margin:20px 0;text-align:center;
   }
+  .paidbox{
+    background:#fffdf6;border:1px solid #eadfc2;border-radius:18px;padding:22px 18px;margin:20px 0;
+  }
+  .paidbox h2{font-size:17px;color:var(--gold);}
+  .paiditem{margin-top:12px;}
+  .paiditem .pname{font-weight:600;}
+  .paiditem .pdesc{color:var(--sub);font-size:14px;margin:2px 0 0;}
+  .paidbtn{
+    display:inline-block;margin-top:6px;color:var(--gold);border:1px solid var(--gold);background:#fff;
+    text-decoration:none;padding:8px 22px;border-radius:999px;font-size:14px;
+  }
   .linebox h2{color:#2e7d32;}
   .linebox p{text-align:left;}
   .linebtn{
@@ -126,6 +137,26 @@
     <p>診断の結果は、あなたの気持ちの傾向を示すもので、彼の気持ちや今後を約束するものではありません。</p>
     <a class="linebtn" href="https://line.me/R/ti/p/@936usuae" target="_blank" rel="noopener">LINEで友だち追加する</a>
     <div class="lineid">LINE @936usuae（タクスー霊視 みらい先生）</div>
+  </div>
+
+  <div class="paidbox" id="paid" style="display:none;">
+    <h2>もっと深く知りたい方へ</h2>
+    <p class="note" style="margin-bottom:0;">診断は見立てです。あなたの状況に合わせて、もっと詳しく知りたい方には、こちらもあります。急がなくて大丈夫です。</p>
+    <div class="paiditem">
+      <div class="pname">無料相談</div>
+      <p class="pdesc">まずは無料でご相談いただけます</p>
+      <a class="paidbtn" href="https://miraisensei.com/free-consultation" target="_blank" rel="noopener">無料相談</a>
+    </div>
+    <div class="paiditem">
+      <div class="pname">ひとことメール鑑定（ココナラ）</div>
+      <p class="pdesc">彼のことで気になることを一つ、メールでお答えします。1,000円。</p>
+      <a class="paidbtn" href="https://coconala.com/services/4532594" target="_blank" rel="noopener">ココナラで見る</a>
+    </div>
+    <div class="paiditem">
+      <div class="pname">相談室だより（メンバーシップ）</div>
+      <p class="pdesc">同じ悩みを持つ方々とゆるくつながる、月980円の便りです。</p>
+      <a class="paidbtn" href="https://note.com/miraisensei/membership" target="_blank" rel="noopener">noteで見る</a>
+    </div>
   </div>
 
   <footer>
@@ -277,11 +308,13 @@ document.getElementById("go").addEventListener("click", function(){
   var result = document.getElementById("result");
   result.style.display = "block";
   document.getElementById("line").style.display = "block";
+  document.getElementById("paid").style.display = "block";
   result.scrollIntoView({behavior:"smooth", block:"start"});
 });
 document.getElementById("again").addEventListener("click", function(){
   document.getElementById("result").style.display = "none";
   document.getElementById("line").style.display = "none";
+  document.getElementById("paid").style.display = "none";
   window.scrollTo({top:0, behavior:"smooth"});
 });
 </script>

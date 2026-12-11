@@ -207,6 +207,25 @@
       <a class="linebtn" href="https://line.me/R/ti/p/@936usuae" target="_blank" rel="noopener">LINEで友だち追加する</a>
       <div class="lineid">LINE @936usuae（タクスー霊視 みらい先生）</div>
     </div>
+    <div class="paidbox" id="paidA" style="display:none;">
+      <h2>もっと深く知りたい方へ</h2>
+      <p class="note" style="margin-bottom:0;">診断は見立てです。あなたの状況に合わせて、もっと詳しく知りたい方には、こちらもあります。急がなくて大丈夫です。</p>
+      <div class="paiditem">
+        <div class="pname">無料相談</div>
+        <p class="pdesc">まずは無料でご相談いただけます</p>
+        <a class="paidbtn" href="https://miraisensei.com/free-consultation" target="_blank" rel="noopener">無料相談</a>
+      </div>
+      <div class="paiditem">
+        <div class="pname">ひとことメール鑑定（ココナラ）</div>
+        <p class="pdesc">彼のことで気になることを一つ、メールでお答えします。1,000円。</p>
+        <a class="paidbtn" href="https://coconala.com/services/4532594" target="_blank" rel="noopener">ココナラで見る</a>
+      </div>
+      <div class="paiditem">
+        <div class="pname">相談室だより（メンバーシップ）</div>
+        <p class="pdesc">同じ悩みを持つ方々とゆるくつながる、月980円の便りです。</p>
+        <a class="paidbtn" href="https://note.com/miraisensei/membership" target="_blank" rel="noopener">noteで見る</a>
+      </div>
+    </div>
   </div>
 
   <!-- ===== モードB：彼のトリセツ ===== -->
@@ -266,6 +285,11 @@
     <div class="paidbox" id="paidB" style="display:none;">
       <h2>もっと深く知りたい方へ</h2>
       <p class="note" style="margin-bottom:0;">診断は見立てです。あなたの状況に合わせて、もっと詳しく知りたい方には、こちらもあります。急がなくて大丈夫です。</p>
+      <div class="paiditem">
+        <div class="pname">無料相談</div>
+        <p class="pdesc">まずは無料でご相談いただけます</p>
+        <a class="paidbtn" href="https://miraisensei.com/free-consultation" target="_blank" rel="noopener">無料相談</a>
+      </div>
       <div class="paiditem">
         <div class="pname">ひとことメール鑑定（ココナラ）</div>
         <p class="pdesc">彼のことで気になることを一つ、メールでお答えします。1,000円。</p>
@@ -555,12 +579,14 @@ document.getElementById("goA").addEventListener("click", function(){
   result.style.display = "block";
   document.getElementById("shareA").style.display = "block";
   document.getElementById("lineA").style.display = "block";
+  document.getElementById("paidA").style.display = "block";
   result.scrollIntoView({behavior:"smooth", block:"start"});
 });
 document.getElementById("againA").addEventListener("click", function(){
   document.getElementById("resultA").style.display = "none";
   document.getElementById("shareA").style.display = "none";
   document.getElementById("lineA").style.display = "none";
+  document.getElementById("paidA").style.display = "none";
   window.scrollTo({top:0, behavior:"smooth"});
 });
 
