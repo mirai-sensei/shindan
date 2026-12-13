@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>あなたの複雑な恋愛を成就させるための入り口｜タクスー霊視 みらい先生</title>
+<meta name="description" content="復縁、不倫、音信不通、既読無視。あなたの状況を少しずつ聞かせていただき、今の彼の様子の見立てと、あなたが今できる一手をお渡しする、無料の対話型アプリです。">
+<style>
+  :root{
+    --bg:#fdf7f4;
+    --card:#ffffff;
+    --ink:#3a3230;
+    --sub:#8a7a74;
+    --accent:#d6336c;
+    --accent-soft:#fdeef2;
+    --line:#f3d9de;
+    --gold:#b98a2f;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",YuGothic,"Noto Sans JP",sans-serif;
+    font-size:17px;
+    line-height:1.8;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:640px;margin:0 auto;padding:24px 16px 56px;}
+  header.top{text-align:center;padding:24px 0 8px;}
+  .brand{color:var(--gold);letter-spacing:.35em;font-size:13px;}
+  h1{font-size:25px;margin:10px 0 6px;font-weight:600;letter-spacing:.04em;line-height:1.5;}
+  .lead{color:var(--sub);font-size:15px;margin:0 auto;max-width:32em;}
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:22px 18px;
+    margin:20px 0;
+    box-shadow:0 2px 10px rgba(214,51,108,.05);
+  }
+  .card p{margin:0 0 12px;}
+  .card p:last-child{margin-bottom:0;}
+  h2{font-size:19px;margin:0 0 6px;font-weight:600;}
+  .note{color:var(--sub);font-size:14px;margin:4px 0 12px;}
+  /* 進行表示 */
+  .prog{display:flex;gap:6px;margin:0 0 16px;}
+  .prog span{flex:1;height:6px;border-radius:999px;background:var(--line);}
+  .prog span.on{background:var(--accent);}
+  .chapter{color:var(--gold);font-weight:600;font-size:13px;letter-spacing:.15em;}
+  .qcount{color:var(--accent);font-weight:600;font-size:14px;letter-spacing:.15em;}
+  .qtext{font-size:18px;margin:4px 0 14px;font-weight:600;}
+  .grouplabel{font-size:16px;margin:14px 0 8px;font-weight:600;}
+  .grouplabel:first-of-type{margin-top:4px;}
+  .opts{display:flex;flex-direction:column;gap:10px;}
+  .obtn{
+    appearance:none;border:1px solid var(--line);background:#fff;width:100%;
+    border-radius:12px;padding:14px;cursor:pointer;font-size:15px;color:var(--ink);font-family:inherit;
+    text-align:left;line-height:1.6;
+  }
+  .obtn:active{border-color:var(--accent);background:var(--accent-soft);}
+  .obtn.sel{border-color:var(--accent);background:var(--accent-soft);font-weight:600;}
+  .go{
+    display:block;width:100%;margin:22px 0 0;padding:16px;border:none;border-radius:999px;
+    background:var(--accent);color:#fff;font-size:18px;cursor:pointer;font-family:inherit;letter-spacing:.08em;
+  }
+  .go:disabled{background:#e5cfd4;cursor:default;}
+  /* 受け止め */
+  .acktext{font-size:17px;line-height:1.9;}
+  /* 見立て */
+  .sec{margin-top:18px;}
+  .sec h3{font-size:16px;margin:0 0 6px;color:var(--accent);font-weight:600;letter-spacing:.05em;}
+  .sec p{margin:0 0 12px;}
+  .sec p:last-child{margin-bottom:0;}
+  .type-head{text-align:center;}
+  .type-label{color:var(--sub);font-size:14px;letter-spacing:.2em;}
+  .type-name{font-size:27px;line-height:1.4;color:var(--accent);font-weight:600;margin:6px 0 2px;}
+  .type-sub{color:var(--sub);font-size:14px;}
+  .again{display:block;margin:18px auto 0;background:none;border:none;color:var(--sub);
+    text-decoration:underline;cursor:pointer;font-size:15px;font-family:inherit;}
+  /* LINE */
+  .linebox{
+    background:#f2fbf3;border:1px solid #cfe8cf;border-radius:18px;padding:22px 18px;margin:20px 0;text-align:center;
+  }
+  .linebox h2{color:#2e7d32;}
+  .linebox p{text-align:left;}
+  .linebtn{
+    display:inline-block;margin-top:10px;background:#06c755;color:#fff;text-decoration:none;
+    padding:14px 34px;border-radius:999px;font-size:17px;letter-spacing:.05em;
+  }
+  .lineid{color:var(--sub);font-size:14px;margin-top:10px;}
+  .smallguide{font-size:14px;color:var(--sub);text-align:center;margin:10px 0 0;}
+  .smallguide a{color:var(--gold);}
+  /* 有料案内 */
+  .paidbox{
+    background:#fffdf6;border:1px solid #eadfc2;border-radius:18px;padding:22px 18px;margin:20px 0;
+  }
+  .paidbox h2{font-size:17px;color:var(--gold);}
+  .paiditem{margin-top:14px;}
+  .paiditem .pname{font-weight:600;}
+  .paiditem .pdesc{color:var(--sub);font-size:14px;margin:2px 0 0;}
+  .paidbtn{
+    display:inline-block;margin-top:6px;color:var(--gold);border:1px solid var(--gold);background:#fff;
+    text-decoration:none;padding:8px 22px;border-radius:999px;font-size:14px;
+  }
+  .recobadge{
+    display:inline-block;background:var(--gold);color:#fff;font-size:12px;border-radius:999px;
+    padding:2px 12px;margin-bottom:4px;letter-spacing:.05em;
+  }
+  footer{text-align:center;color:var(--sub);font-size:13px;margin-top:28px;}
+  .screen{display:none;}
+  .screen.on{display:block;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="brand">タクスー霊視 みらい先生</div>
+    <h1>あなたの複雑な恋愛を<br>成就させるための入り口</h1>
+    <p class="lead">復縁、不倫、音信不通、既読無視。あなたの状況を少しずつ聞かせていただき、見立てと「今できる一手」をお渡しします。</p>
+  </header>
+
+  <!-- 入口の画面 -->
+  <div class="screen on" id="scrTop">
+    <div class="card">
+      <p>復縁、不倫、音信不通、既読無視。<br>誰にも相談できない恋ほど、一人で考え続けると、答えは遠ざかります。</p>
+      <p>ここでは、あなたの状況を少しずつ聞かせていただき、今の彼の様子の見立てと、あなたが今できる一手をお渡しします。</p>
+      <p>結果をお約束する場所ではありません。<br>でも、実る方向へ進むために「今、何をすればいいか」を、一人で抱え込まなくていい形でお渡しする場所です。</p>
+      <p class="note" style="margin-bottom:0;">聞き取りは6つの質問です。個人を特定する情報（お名前・住所など）は聞きません。聞き取りの開始と結果は、利用状況の集計のためだけに送信されます。送られるのは、選んだ答えと結果のタイプだけで、お名前や連絡先などの個人情報は含まれません。</p>
+      <button type="button" class="go" id="startBtn">聞き取りをはじめる（約3分・無料）</button>
+    </div>
+  </div>
+
+  <!-- 質問の画面 -->
+  <div class="screen" id="scrQ">
+    <div class="card">
+      <div class="prog" id="prog"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="chapter" id="qChapter"></div>
+      <div class="qcount" id="qCount"></div>
+      <div id="qBody"></div>
+    </div>
+  </div>
+
+  <!-- 受け止めの画面 -->
+  <div class="screen" id="scrAck">
+    <div class="card">
+      <p class="acktext" id="ackText"></p>
+      <button type="button" class="go" id="ackBtn">次へ</button>
+    </div>
+  </div>
+
+  <!-- 途中の見立ての画面 -->
+  <div class="screen" id="scrMid">
+    <div class="card">
+      <h2>ここまでの見立て</h2>
+      <p class="note">あなたが話してくれた範囲での、状況の地図です。</p>
+      <div class="sec">
+        <h3>あなたの状況</h3>
+        <p id="midSituation"></p>
+      </div>
+      <div class="sec">
+        <h3>彼の様子の見立て（仮）</h3>
+        <p id="midType"></p>
+      </div>
+      <div class="sec">
+        <h3>詰まっている場所</h3>
+        <p id="midStuck"></p>
+      </div>
+    </div>
+    <div class="card">
+      <p>ここまでの見立ては、あなたが話してくれた範囲のものです。<br>彼の気持ちの深い部分は、LINEでお渡しする深掘りと、鑑定の中で視ていく部分になります。</p>
+      <a class="linebtn" id="lineBtnMid" href="https://line.me/R/ti/p/@936usuae" target="_blank" rel="noopener" style="display:block;text-align:center;">LINEで深掘りを受け取る（無料）</a>
+      <p class="smallguide">あなたの状況そのものを視る鑑定はこちら → <a href="https://miraisensei.com/free-consultation" target="_blank" rel="noopener">無料相談</a>／<a href="https://coconala.com/services/4538569" target="_blank" rel="noopener">お試し鑑定500円</a></p>
+      <button type="button" class="go" id="toResultBtn">結果を見る</button>
+    </div>
+  </div>
+
+  <!-- 結果の画面 -->
+  <div class="screen" id="scrResult">
+    <div class="card">
+      <div class="type-head">
+        <div class="type-label">彼 の 様 子 の 見 立 て</div>
+        <div class="type-name" id="typeName"></div>
+        <div class="type-sub">沈黙のタイプから見た、彼の様子の見立てです</div>
+      </div>
+      <div class="sec">
+        <h3>① 気持ちの整理</h3>
+        <div id="resFeel"></div>
+      </div>
+      <div class="sec">
+        <h3>② 彼の見立て</h3>
+        <div id="resHis"></div>
+      </div>
+      <div class="sec">
+        <h3>③ 今できる一手</h3>
+        <div id="resMove"></div>
+      </div>
+      <div class="sec">
+        <p>ここまでの見立ては、あなたが話してくれた範囲でのものです。<br>彼の気持ちの深い部分と、あなたの恋が実る方向へ進むための順番は、鑑定の中で視ていく部分になります。<br>でも、今日の「今できる一手」は、今日から使えます。まずはそこから進めてください。</p>
+      </div>
+      <button type="button" class="again" id="again">答え直す</button>
+    </div>
+
+    <div class="card">
+      <p>今日の見立てと一手は、ここまでです。<br>彼の本音の核心と、あなたの恋が実る方向へ進む順番は、鑑定で視る部分になります。</p>
+    </div>
+
+    <div class="linebox" id="line">
+      <h2>続きと毎日の一手は、公式LINEでお渡ししています</h2>
+      <p>友だち追加をして、結果に出た見立てのタイプ名（<span id="lineTypeName"></span>）を送ってください。あなたの状況に合わせた深掘りと、無料特典『彼の沈黙の本音と、あなたが送る一言』をお渡しします。</p>
+      <p>みらい先生は霊視歴40年、累計3,200件以上のお申し込みをいただいてきました。</p>
+      <p>この見立ては、あなたが話してくれた範囲でのもので、彼の気持ちや今後を約束するものではありません。</p>
+      <a class="linebtn" id="lineBtn" href="https://line.me/R/ti/p/@936usuae" target="_blank" rel="noopener">LINEで続きと毎日の一手を受け取る（無料）</a>
+      <div class="lineid">LINE @936usuae（タクスー霊視 みらい先生）</div>
+    </div>
+
+    <div class="paidbox" id="paid">
+      <h2>深く視る選択肢</h2>
+      <p class="note" style="margin-bottom:0;">深い部分は、鑑定で視ていく部分になります。あなたの状況に合わせて選べるよう、順番に並べています。急がなくて大丈夫です。</p>
+      <div id="paidList"></div>
+    </div>
+  </div>
+
+  <footer>
+    タクスー霊視 みらい先生｜霊視歴40年<br>
+    見立ては、相手の気持ちを断定するものではありません。
+  </footer>
+
+</div>
+
+<script>
+"use strict";
+
+/* ===== 流入元（src）の取得と保持（既存の診断と同じ型） ===== */
+var SRC = new URLSearchParams(location.search).get("src") || "direct";
+try { sessionStorage.setItem("dialogue_src", SRC); } catch (e) {}
+
+/* ===== 数える仕組み =====
+   彼の本音タイプ診断（honne）と同じ型で、出来事を dataLayer へ積む。
+   あわせて、開始（dialogue_start）と完了（dialogue_complete）だけを、
+   受け皿の「診断結果の保存口」へ送って数える。
+   送り先は既存の受け皿 emon-receiver の POST /api/diagnosis で、
+   diagnosis_kind="dialogue" として1行ずつ残る。件数は受け皿の
+   GET /health（diagnosis_by_type の DIALOGUE_START / DIALOGUE_A〜D）で確認できる。
+   送るのは結果タイプ・回答・流入元と、ブラウザ側で発行する仮の識別子だけ。
+   お名前や連絡先などの個人情報は送らない。 */
+var COUNT_ENDPOINT = "https://emon-receiver.onrender.com/api/diagnosis";
+
+/* 訪問者の仮の識別子（受け皿の型と同じ。個人情報ではない） */
+var VID = "";
+try {
+  VID = localStorage.getItem("dialogue_vid") || "";
+  if (!VID) {
+    VID = "v" + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+    localStorage.setItem("dialogue_vid", VID);
+  }
+} catch (e) {
+  VID = "v" + Math.random().toString(36).slice(2, 10);
+}
+
+window.dataLayer = window.dataLayer || [];
+function track(eventName, params){
+  var payload = Object.assign({ event: eventName, app: "dialogue", src: SRC }, params || {});
+  window.dataLayer.push(payload);
+  var resultType = null;
+  if (eventName === "dialogue_start") resultType = "DIALOGUE_START";
+  else if (eventName === "dialogue_complete" && params && params.result_type) resultType = "DIALOGUE_" + params.result_type;
+  if (!resultType || !COUNT_ENDPOINT) return;
+  var body = JSON.stringify({
+    visitor_id: VID,
+    diagnosis_kind: "dialogue",
+    result_type: resultType,
+    answers: (eventName === "dialogue_complete") ? answerList() : [],
+    src: SRC
+  });
+  try {
+    fetch(COUNT_ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: body,
+      keepalive: true
+    }).catch(function(){});
+  } catch (e) {}
+}
+
+/* ===== 聞き取りの材料 ===== */
+
+/* 項目1：関係のかたち */
+var REL = {
+  KOU:{ label:"交際中", phrase:"お付き合いが続いている関係の中で",
+    ack:"お付き合いが続いているのですね。その中で起きていることを、少しずつ聞かせてください。" },
+  WAK:{ label:"別れたあと", phrase:"別れたあとも、気持ちが続いている中で",
+    ack:"別れたあとも、気持ちが残っているのですね。その日々の中で、今の様子を聞かせてください。" },
+  KIK:{ label:"既婚の彼との関係", phrase:"既婚の彼との、誰にも言えない関係の中で",
+    ack:"既婚の彼との関係は、誰にも相談しにくいものですね。ここでは、そのままの状況で大丈夫です。" },
+  KATA:{ label:"片思い", phrase:"まだ実っていない片思いの日々の中で",
+    ack:"まだ実っていない気持ちを抱えているのですね。その中で、今の様子を聞かせてください。" },
+  FUFU:{ label:"夫婦", phrase:"夫婦として一緒に暮らす日々の中で",
+    ack:"夫婦として暮らす中でのことなのですね。近い関係だからこそ、言えないこともありますよね。" }
+};
+
+/* 項目2：いちばん辛いこと（辛さの中心） */
+var PAIN = {
+  REN:{ label:"連絡が来ない", phrase:"連絡が来ない時間が、いちばん辛く感じられます",
+    ack:"連絡が来ない時間は、頭の中で何度も悪い方へ考えてしまいますよね。その辛さ、よく分かります。",
+    feel:"連絡が来ないあいだ、あなたは「何かあったのでは」「嫌われたのでは」と、答えのない想像の中で過ごしてきたのではないでしょうか。その想像が膨らむのは、あなたが弱いからではありません。確かめる材料がない場所では、誰でもそうなります。" },
+  KID:{ label:"既読のまま止まる", phrase:"既読のまま止まる時間が、いちばん辛く感じられます",
+    ack:"既読のまま止まる、あの時間が一番堪えますよね。読んだはずなのに、という気持ちが残ります。",
+    feel:"既読がついたのに返事がない。その数秒から数時間が、頭の中で何度も再生されてきたのではないでしょうか。「読んだのに」という思いが残るのは、あなたが重いからではありません。止まった理由が見えないからです。" },
+  TUM:{ label:"前より冷たくなった", phrase:"前より冷たくなった様子が、いちばん辛く感じられます",
+    ack:"前と違う冷たさを感じるのは、とても不安なことですよね。その変化を、次で少し詳しく聞かせてください。",
+    feel:"前の彼と今の彼を比べてしまう日々が続いているのではないでしょうか。冷たさの理由が分からないままでは、不安が先に立ってしまいます。その不安は、あなたが悪いから出てくるものではありません。" },
+  AEN:{ label:"会えない", phrase:"なかなか会えない日々が、いちばん辛く感じられます",
+    ack:"会えない日々が続くと、気持ちの置き場がなくなりますよね。",
+    feel:"会えない日々の中で、気持ちの置き場を探してきたのではないでしょうか。会えない理由は分かっていても、寂しさは理屈では消えません。それは自然なことです。" },
+  KAGE:{ label:"他の人の影が気になる", phrase:"他の人の影が気になることが、いちばん辛く感じられます",
+    ack:"他の人の影が見えると、確かめようのない不安が膨らみますよね。",
+    feel:"確かめようのない影に、心が引っ張られてきたのではないでしょうか。疑ってしまう自分を責める必要はありません。材料が見えない場所では、誰でも影を大きく見てしまいます。" },
+  SAKI:{ label:"先が見えない", phrase:"この先どうなるのか見えないことが、いちばん辛く感じられます",
+    ack:"先が見えないままでいるのは、とても疲れることですよね。順番を一緒に整理しましょう。",
+    feel:"この先どうなるのか分からないまま、毎日を過ごすのは、とても疲れることです。答えが見えない日々の中で、あなたは一人で順番を考え続けてきたのではないでしょうか。" }
+};
+
+/* 項目3：最後の連絡（時期と内容の2つで1項目） */
+var TIMING = {
+  KYO:{ label:"今日・昨日" },
+  SUU:{ label:"数日前" },
+  ISS:{ label:"1週間ほど前" },
+  IKK:{ label:"1か月以上前" }
+};
+var CONTENT = {
+  FUTU:{ label:"普通にやり取りした" },
+  HITO:{ label:"短い一言で終わった" },
+  TSUT:{ label:"気持ちを伝えた・話し合った" },
+  IAI:{ label:"言い合いになった" },
+  MUSH:{ label:"こちらから送ったまま、返信がない" }
+};
+
+/* 項目4：直近で変わったこと */
+var CHANGE = {
+  OSOKU:{ label:"返信が遅くなった", ack:"返信が遅くなると、その待ち時間の全部が不安になりますよね。" },
+  SOKKE:{ label:"そっけなくなった", ack:"そっけなさは、小さく見えて、深く刺さりますよね。" },
+  YASA:{ label:"急に優しくなった", ack:"急に優しくなると、嬉しい反面、戸惑いもありますよね。その揺れも、大事な材料です。" },
+  HETA:{ label:"会う回数が減った", ack:"会う回数が減ると、距離まで遠くなったように感じますよね。" },
+  KAWA:{ label:"変わらない", ack:"変わらない、というのも一つの情報です。表に出ない場所で起きていることを見ていきましょう。" }
+};
+
+/* 項目5：既に試したこと（複数可） */
+var TRIED = {
+  WAIT:{ label:"連絡を待った" },
+  SEND:{ label:"自分から送った" },
+  TELL:{ label:"気持ちを伝えた" },
+  DIST:{ label:"距離を置いた" },
+  NONE:{ label:"何もできていない" }
+};
+
+/* 項目6：いちばん知りたいこと */
+var WANT = {
+  HONNE:{ label:"彼の本当の気持ち", ack:"彼の本当の気持ち。それが一番知りたいですよね。結果では、見立てとしてお渡しします。" },
+  KANO:{ label:"戻ってくる可能性", ack:"戻ってくる可能性があるのか。そこが一番気になりますよね。可能性は、進む順番として見ていきます。" },
+  RENR:{ label:"連絡してよいか", ack:"連絡してよいのか、その一言で迷いますよね。結果の一手は、そこに合わせて出します。" },
+  TSUZ:{ label:"この恋を続けるべきか", ack:"続けるべきかで迷うのは、それだけ真剣だった証拠です。結果で、一緒に整理しましょう。" },
+  SEIRI:{ label:"自分の気持ちの整理", ack:"まず自分の気持ちを整理したい。その気持ちを大切に、結果をお渡しします。" }
+};
+
+/* 沈黙のタイプ（彼の本音タイプ診断の4タイプを語彙として再利用） */
+var SILENCE = {
+  A:{ name:"一人で抱え込むタイプ",
+    mid:"彼は、自分のことでいっぱいになると、まず連絡の手が止まる人なのかもしれません。沈黙は、あなたへの気持ちの薄れとは限らない、という見方があります。",
+    his:"今の彼の様子からは、自分のことでいっぱいになり、連絡の手が止まっている、という見方があります。抱え込む人の沈黙は、気持ちが離れたサインとは限らず、余裕が戻るまで言葉が遠のくことが多いものです。あなたの場合は、最後のやり取りの形から見ると、この見立てに近いように見えます。" },
+  B:{ name:"距離を取って整えるタイプ",
+    mid:"彼は、気持ちを受け止めたとき、その場では言葉にできず、距離を取って整える人なのかもしれません。静かな時間は、向き合っている時間でもある、という見方があります。",
+    his:"今の彼の様子からは、気持ちを受け止めたあと、距離を取って考えを整えている、という見方があります。整える時間が必要な人は、静かになっているあいだに、自分の気持ちと向き合っていることもあります。気持ちのやり取りのあとに間が空いている形は、この見立てに近いように見えます。" },
+  C:{ name:"温度が揺れるタイプ",
+    mid:"彼は、心の状態で態度の温度が揺れやすい人なのかもしれません。冷たい日も優しい日も、同じ彼の別の顔、という見方があります。",
+    his:"今の彼の様子からは、そのときの心の状態で温度が揺れている、という見方があります。冷たい日の言葉だけを彼の本音と決めつけると、あなたが振り回されてしまいます。温度が戻る日があるかどうかも含めて見るのが、この見立てです。" },
+  D:{ name:"言葉が少ないタイプ",
+    mid:"彼は、気持ちを言葉に乗せるのが得意ではない人なのかもしれません。言葉の少なさと気持ちの薄さは、同じとは限らない、という見方があります。",
+    his:"今の彼の様子からは、気持ちを言葉に乗せるのが得意ではない、という見方があります。返事の短さや素っ気なさは、気持ちの薄さとそのまま同じとは限りません。言葉が少ない人は、気持ちを行動や、そばにいる時間で表すことが多いものです。" }
+};
+
+/* 有料の選択肢（結果画面の最後・2回目の誘導） */
+var PAID_ITEMS = {
+  FREE:{ name:"無料相談", desc:"まず状況を聞いてほしい方へ。お一人様1回限り。", url:"https://miraisensei.com/free-consultation", btn:"無料相談" },
+  TRIAL:{ name:"お試し鑑定 500円（ココナラ）", desc:"彼の気持ちを1点だけ視てほしい方へ。", url:"https://coconala.com/services/4538569", btn:"ココナラで見る" },
+  HITOKOTO:{ name:"ひとことメール鑑定 1,000円（ココナラ）", desc:"送る一言まで決めたい方へ。", url:"https://coconala.com/services/4532594", btn:"ココナラで見る" },
+  NENUN:{ name:"2027年 恋愛年運鑑定（MOSH）", desc:"来年の恋の流れを通して視たい方へ。5,000円。", url:"https://mosh.jp/services/431333", btn:"MOSHで見る" },
+  MEMBER:{ name:"相談室だより（メンバーシップ月980円）", desc:"毎週の深掘りと一緒に進みたい方へ。", url:"https://note.com/miraisensei/membership", btn:"noteで見る" }
+};
+/* 項目6の答えで、最初に出す選択肢を出し分ける */
+var PAID_ORDER = {
+  HONNE:["TRIAL","FREE","HITOKOTO","NENUN","MEMBER"],
+  KANO:["FREE","TRIAL","HITOKOTO","NENUN","MEMBER"],
+  RENR:["HITOKOTO","TRIAL","FREE","NENUN","MEMBER"],
+  TSUZ:["FREE","MEMBER","TRIAL","HITOKOTO","NENUN"],
+  SEIRI:["MEMBER","NENUN","FREE","TRIAL","HITOKOTO"]
+};
+
+/* ===== 状態 ===== */
+var ans = { rel:null, pain:null, timing:null, content:null, change:null, tried:[], want:null };
+var step = 0; /* 0..5 = 項目1..6 */
+var CHAPTERS = ["第1章 あなたの状況","第1章 あなたの状況","第2章 彼の様子","第2章 彼の様子","第3章 進む順番","第3章 進む順番"];
+
+function answerList(){
+  return [ans.rel, ans.pain, ans.timing, ans.content, ans.change, ans.tried.join("+"), ans.want];
+}
+
+function show(id){
+  ["scrTop","scrQ","scrAck","scrMid","scrResult"].forEach(function(x){
+    document.getElementById(x).classList.toggle("on", x === id);
+  });
+  window.scrollTo({ top:0, behavior:"smooth" });
+}
+
+function optBtn(label, onClick){
+  var b = document.createElement("button");
+  b.type = "button";
+  b.className = "obtn";
+  b.textContent = label;
+  b.addEventListener("click", onClick);
+  return b;
+}
+
+function renderHeader(){
+  var bars = document.getElementById("prog").children;
+  for(var i = 0; i < bars.length; i++) bars[i].className = i <= step ? "on" : "";
+  document.getElementById("qChapter").textContent = CHAPTERS[step];
+  document.getElementById("qCount").textContent = "質問 " + (step + 1) + " ／ 全6問";
+}
+
+function showAck(text, nextLabel, nextFn){
+  document.getElementById("ackText").textContent = text;
+  var btn = document.getElementById("ackBtn");
+  btn.textContent = nextLabel || "次へ";
+  btn.onclick = nextFn;
+  show("scrAck");
+}
+
+function renderQ(){
+  renderHeader();
+  var body = document.getElementById("qBody");
+  body.innerHTML = "";
+  if(step === 0){
+    var p0 = document.createElement("p"); p0.className = "qtext"; p0.textContent = "彼とは、どんな関係ですか"; body.appendChild(p0);
+    var o0 = document.createElement("div"); o0.className = "opts";
+    Object.keys(REL).forEach(function(k){
+      o0.appendChild(optBtn(REL[k].label, function(){
+        ans.rel = k; showAck(REL[k].ack, "次へ", function(){ step = 1; renderQ(); show("scrQ"); });
+      }));
+    });
+    body.appendChild(o0);
+  }
+  else if(step === 1){
+    var p1 = document.createElement("p"); p1.className = "qtext"; p1.textContent = "今、いちばん辛いのはどれですか"; body.appendChild(p1);
+    var o1 = document.createElement("div"); o1.className = "opts";
+    Object.keys(PAIN).forEach(function(k){
+      o1.appendChild(optBtn(PAIN[k].label, function(){
+        ans.pain = k; showAck(PAIN[k].ack, "次へ", function(){ step = 2; renderQ(); show("scrQ"); });
+      }));
+    });
+    body.appendChild(o1);
+  }
+  else if(step === 2){
+    var p2 = document.createElement("p"); p2.className = "qtext"; p2.textContent = "最後の連絡について聞かせてください"; body.appendChild(p2);
+    var gA = document.createElement("p"); gA.className = "grouplabel"; gA.textContent = "最後に連絡を取り合ったのは、いつ頃ですか"; body.appendChild(gA);
+    var oA = document.createElement("div"); oA.className = "opts";
+    Object.keys(TIMING).forEach(function(k){
+      var b = optBtn(TIMING[k].label, function(){
+        ans.timing = k;
+        Array.prototype.forEach.call(oA.children, function(c){ c.classList.remove("sel"); });
+        b.classList.add("sel"); refreshQ3();
+      });
+      if(ans.timing === k) b.classList.add("sel");
+      oA.appendChild(b);
+    });
+    body.appendChild(oA);
+    var gB = document.createElement("p"); gB.className = "grouplabel"; gB.textContent = "そのとき、どんなやり取りでしたか"; body.appendChild(gB);
+    var oB = document.createElement("div"); oB.className = "opts";
+    Object.keys(CONTENT).forEach(function(k){
+      var b = optBtn(CONTENT[k].label, function(){
+        ans.content = k;
+        Array.prototype.forEach.call(oB.children, function(c){ c.classList.remove("sel"); });
+        b.classList.add("sel"); refreshQ3();
+      });
+      if(ans.content === k) b.classList.add("sel");
+      oB.appendChild(b);
+    });
+    body.appendChild(oB);
+    var go3 = document.createElement("button");
+    go3.type = "button"; go3.className = "go"; go3.id = "q3Go"; go3.textContent = "次へ";
+    go3.disabled = !(ans.timing && ans.content);
+    go3.addEventListener("click", function(){
+      showAck("最後のやり取りの形が、彼の様子を見る大事な材料になります。ありがとうございます。", "次へ", function(){ step = 3; renderQ(); show("scrQ"); });
+    });
+    body.appendChild(go3);
+  }
+  else if(step === 3){
+    var p3 = document.createElement("p"); p3.className = "qtext"; p3.textContent = "最近、彼の様子で変わったことはありますか"; body.appendChild(p3);
+    var o3 = document.createElement("div"); o3.className = "opts";
+    Object.keys(CHANGE).forEach(function(k){
+      o3.appendChild(optBtn(CHANGE[k].label, function(){
+        ans.change = k; showAck(CHANGE[k].ack, "次へ", function(){ step = 4; renderQ(); show("scrQ"); });
+      }));
+    });
+    body.appendChild(o3);
+  }
+  else if(step === 4){
+    var p4 = document.createElement("p"); p4.className = "qtext"; p4.textContent = "これまで、どんなことを試しましたか"; body.appendChild(p4);
+    var n4 = document.createElement("p"); n4.className = "note"; n4.textContent = "当てはまるものを全部選んでください。同じ手を繰り返さないために聞いています。"; body.appendChild(n4);
+    var o4 = document.createElement("div"); o4.className = "opts";
+    Object.keys(TRIED).forEach(function(k){
+      var b = optBtn(TRIED[k].label, function(){
+        if(k === "NONE"){
+          ans.tried = (ans.tried.indexOf("NONE") >= 0) ? [] : ["NONE"];
+        } else {
+          var i = ans.tried.indexOf(k);
+          if(i >= 0) ans.tried.splice(i, 1); else ans.tried.push(k);
+          var j = ans.tried.indexOf("NONE");
+          if(j >= 0) ans.tried.splice(j, 1);
+        }
+        Array.prototype.forEach.call(o4.children, function(c, idx){
+          var key = Object.keys(TRIED)[idx];
+          c.classList.toggle("sel", ans.tried.indexOf(key) >= 0);
+        });
+        document.getElementById("q5Go").disabled = ans.tried.length === 0;
+      });
+      if(ans.tried.indexOf(k) >= 0) b.classList.add("sel");
+      o4.appendChild(b);
+    });
+    body.appendChild(o4);
+    var go5 = document.createElement("button");
+    go5.type = "button"; go5.className = "go"; go5.id = "q5Go"; go5.textContent = "次へ";
+    go5.disabled = ans.tried.length === 0;
+    go5.addEventListener("click", function(){
+      showAck("試してきたことが分かると、同じ手を繰り返さない一手が出せます。ありがとうございます。", "次へ", function(){ step = 5; renderQ(); show("scrQ"); });
+    });
+    body.appendChild(go5);
+  }
+  else if(step === 5){
+    var p5 = document.createElement("p"); p5.className = "qtext"; p5.textContent = "今、いちばん知りたいのはどれですか"; body.appendChild(p5);
+    var o5 = document.createElement("div"); o5.className = "opts";
+    Object.keys(WANT).forEach(function(k){
+      o5.appendChild(optBtn(WANT[k].label, function(){
+        ans.want = k; showAck(WANT[k].ack, "見立てを見る", function(){ showMid(); });
+      }));
+    });
+    body.appendChild(o5);
+  }
+}
+
+function refreshQ3(){
+  var g = document.getElementById("q3Go");
+  if(g) g.disabled = !(ans.timing && ans.content);
+}
+
+/* ===== 見立ての出し分け ===== */
+
+/* 沈黙のタイプ：最後の連絡の内容と、直近の変化から判定する */
+function silenceKey(){
+  if(ans.content === "TSUT" || ans.content === "IAI") return "B";
+  if(ans.change === "YASA") return "C";
+  if(ans.change === "OSOKU" && ans.pain === "TUM") return "C";
+  if(ans.content === "HITO") return "D";
+  if(ans.change === "SOKKE" && ans.content === "FUTU") return "D";
+  return "A";
+}
+
+/* 詰まっている場所：試した手から1つ名指す */
+function stuckText(){
+  if(ans.tried.indexOf("SEND") >= 0) return "連絡の量ではなく、送る言葉の重さで止まっているかもしれません。送ること自体ではなく、一言の重さが、彼の手を止めている場所です。";
+  if(ans.tried.indexOf("TELL") >= 0) return "伝えた気持ちを、二人でまだ確かめられていない場所で止まっているかもしれません。気持ちそのものではなく、その先の受け止め合いの場面が、まだ来ていないだけです。";
+  if(ans.tried.indexOf("DIST") >= 0) return "距離を置いたあと、戻るきっかけの言葉が見つからずに止まっているかもしれません。距離そのものではなく、戻り際の一言の形が決まらない場所です。";
+  if(ans.tried.indexOf("WAIT") >= 0) return "待つこと自体が悪いのではなく、待つあいだに気持ちがすり減ってしまう形で止まっているかもしれません。待ち方の形が、詰まっている場所です。";
+  return "動けていないこと自体ではなく、最初の一歩の形が決まらないまま止まっているかもしれません。大きさではなく、形が決まらないことが、詰まっている場所です。";
+}
+
+/* 今できる一手：候補を順に判定し、既に試した手は出さない */
+function moveText(){
+  var tried = ans.tried, type = silenceKey();
+  var cands = [
+    { when: (ans.want === "SEIRI" || ans.pain === "SAKI"), exclude: [],
+      text:"今日できることは1つだけです。今夜、眠る前の30分は、彼の画面を開かないと決めてください。理由は、先の見えない不安は、夜に画面を見続けるほど大きくなるからです。これは彼のことではなく、あなたの眠りを取り戻すための一手です。" },
+    { when: (type === "B"), exclude: ["WAIT"],
+      text:"今日できることは1つだけです。今日は、彼へ新しい言葉を送らないでください。送りたくなった言葉は、まず自分のメモに書いて残してください。理由は、整える時間が必要な彼には、言葉を重ねないことが、戻ってくる場所を残すことになるからです。" },
+    { when: (type === "A"), exclude: ["SEND"],
+      text:"今日できることは1つだけです。「忙しいと思うけど、体だけは大事にしてね」のような、答えを求めない一言を、1つだけ送ってください。理由は、抱え込んでいる彼には、答えを求められない一言の方が届きやすいからです。返事が来たら、その言葉だけを受け取って、深追いしないでください。" },
+    { when: (type === "C"), exclude: [],
+      text:"今日できることは1つだけです。彼の言葉の温度を、今日のうちに結論にしないでください。冷たい言葉が来ても、その日のうちに「嫌われた」と決めないこと。理由は、温度が揺れる彼の様子は、1日では判断できないからです。" },
+    { when: (type === "D"), exclude: ["SEND"],
+      text:"今日できることは1つだけです。あなたからも、短い一言を1つ送ってください。長い文章ではなく、「今日は寒いね」くらいの軽い一言です。理由は、言葉が少ない彼には、短い言葉の往復の方が続きやすいからです。" },
+    { when: true, exclude: [],
+      text:"今日できることは1つだけです。送りたい言葉を、今日は下書きのまま保存して、送らずに置いてください。理由は、あなたが既に試してきた手と違う動きをすることが、今の流れを変える材料になるからです。下書きに残した言葉は、消えません。出す日を、こちらで選べるようになります。" }
+  ];
+  for(var i = 0; i < cands.length; i++){
+    var c = cands[i];
+    if(!c.when) continue;
+    var blocked = false;
+    c.exclude.forEach(function(x){ if(tried.indexOf(x) >= 0) blocked = true; });
+    if(!blocked) return c.text;
+  }
+  return cands[cands.length - 1].text;
+}
+
+function situationText(){
+  return REL[ans.rel].phrase + "、" + PAIN[ans.pain].phrase + "。";
+}
+
+/* ===== 途中の見立て ===== */
+function showMid(){
+  var key = silenceKey();
+  document.getElementById("midSituation").textContent = situationText();
+  document.getElementById("midType").textContent = SILENCE[key].mid;
+  document.getElementById("midStuck").textContent = stuckText();
+  show("scrMid");
+}
+
+/* ===== 結果画面 ===== */
+function showResult(){
+  var key = silenceKey();
+  var t = SILENCE[key];
+  track("dialogue_complete", { result_type: key });
+  document.getElementById("typeName").textContent = t.name;
+  document.getElementById("lineTypeName").textContent = "「" + t.name + "」";
+
+  var feel = document.getElementById("resFeel");
+  feel.innerHTML = "";
+  [situationText(), PAIN[ans.pain].feel].forEach(function(txt){
+    var p = document.createElement("p"); p.textContent = txt; feel.appendChild(p);
+  });
+
+  var his = document.getElementById("resHis");
+  his.innerHTML = "";
+  var basis = "根拠は、あなたが答えてくれた事実です。最後の連絡は「" + TIMING[ans.timing].label + "」で、「" + CONTENT[ans.content].label + "」という形でした。最近の変化は「" + CHANGE[ans.change].label + "」です。";
+  [basis, t.his].forEach(function(txt){
+    var p = document.createElement("p"); p.textContent = txt; his.appendChild(p);
+  });
+
+  var mv = document.getElementById("resMove");
+  mv.innerHTML = "";
+  var mp = document.createElement("p"); mp.textContent = moveText(); mv.appendChild(mp);
+
+  var list = document.getElementById("paidList");
+  list.innerHTML = "";
+  PAID_ORDER[ans.want].forEach(function(k, idx){
+    var item = PAID_ITEMS[k];
+    var d = document.createElement("div"); d.className = "paiditem";
+    if(idx === 0){
+      var badge = document.createElement("span"); badge.className = "recobadge"; badge.textContent = "あなたの場合、まずはこちら";
+      d.appendChild(badge); d.appendChild(document.createElement("br"));
+    }
+    var nm = document.createElement("span"); nm.className = "pname"; nm.textContent = item.name; d.appendChild(nm);
+    var ds = document.createElement("p"); ds.className = "pdesc"; ds.textContent = item.desc; d.appendChild(ds);
+    var a = document.createElement("a"); a.className = "paidbtn"; a.href = item.url; a.target = "_blank"; a.rel = "noopener"; a.textContent = item.btn; d.appendChild(a);
+    list.appendChild(d);
+  });
+
+  show("scrResult");
+}
+
+/* ===== 画面のつなぎ ===== */
+track("dialogue_view", {});
+document.getElementById("startBtn").addEventListener("click", function(){
+  track("dialogue_start", {});
+  ans = { rel:null, pain:null, timing:null, content:null, change:null, tried:[], want:null };
+  step = 0;
+  renderQ();
+  show("scrQ");
+});
+document.getElementById("toResultBtn").addEventListener("click", function(){ showResult(); });
+document.getElementById("lineBtnMid").addEventListener("click", function(){
+  track("dialogue_line_click", { point: "mid" });
+});
+document.getElementById("lineBtn").addEventListener("click", function(){
+  track("dialogue_line_click", { point: "result" });
+});
+document.getElementById("again").addEventListener("click", function(){
+  ans = { rel:null, pain:null, timing:null, content:null, change:null, tried:[], want:null };
+  step = 0;
+  show("scrTop");
+});
+</script>
+</body>
+</html>
