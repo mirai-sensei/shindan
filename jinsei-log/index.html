@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>人生ログ（試作・第1段）｜笑門ひろし（えもん）</title>
+<style>
+  :root{--orange:#D97B29;--warm:#E8862E;--ink:#4A3220;--bg:#FDF6EC;--card:#FFFFFF;--muted:#7A5C40;--line:#F0D9B8}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Maru Gothic ProN","Hiragino Sans",-apple-system,"Noto Sans JP",sans-serif;line-height:1.7}
+  main{max-width:480px;margin:0 auto;padding:20px 16px 48px}
+  .brand{font-size:13px;letter-spacing:.3em;color:var(--orange);text-align:center}
+  h1{font-size:23px;margin:6px 0 4px;text-align:center}
+  .lead{color:var(--muted);font-size:14px;margin:0 0 16px;text-align:center}
+  .voice{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--warm);border-radius:12px;padding:12px 14px;font-size:15px;margin-bottom:16px}
+  .voice .q-label{font-size:12px;color:var(--orange);letter-spacing:.2em}
+  .voice .q-text{font-size:16px;font-weight:700}
+  nav{display:flex;gap:8px;margin-bottom:16px}
+  nav button{flex:1;padding:10px 4px;border:1px solid var(--line);background:var(--card);border-radius:999px;font-size:14px;cursor:pointer;color:var(--ink)}
+  nav button[aria-selected="true"]{background:var(--orange);border-color:var(--orange);color:#fff;font-weight:700}
+  section{display:none}
+  section.active{display:block}
+  label{display:block;font-size:13px;color:var(--muted);margin:14px 0 4px}
+  input[type="date"],input[type="text"],select{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font-size:16px;background:var(--card);color:var(--ink)}
+  .big{display:block;width:100%;padding:16px;margin:16px 0 0;border:none;border-radius:14px;font-size:17px;font-weight:700;cursor:pointer;background:var(--warm);color:#fff}
+  .msg{min-height:28px;font-size:15px;margin:12px 0 0}
+  ul{list-style:none;margin:0;padding:0}
+  li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px;font-size:14px}
+  li .when{font-weight:700}
+  li .row{margin:2px 0;word-break:break-all}
+  li .row .k{color:var(--orange);font-size:12px;margin-right:6px}
+  li button{border:none;background:none;color:var(--muted);font-size:13px;cursor:pointer;padding:6px 0}
+  .plain{display:block;width:100%;padding:14px;margin-top:16px;border:1px solid var(--line);background:var(--card);border-radius:12px;font-size:15px;cursor:pointer;color:var(--ink)}
+  .guide{border:1px dashed var(--orange);border-radius:14px;padding:16px;margin-top:16px;background:var(--card)}
+  .guide p{margin:4px 0;font-size:14px}
+  .foot{color:var(--muted);font-size:12px;margin-top:24px}
+</style>
+</head>
+<body>
+<main>
+  <div class="brand">ほっ呼吸法</div>
+  <h1>人生ログ</h1>
+  <p class="lead">試作（第1段・無料版）です。記録はこの端末の中だけに残ります。</p>
+
+  <div class="voice">
+    <div class="q-label">今日の質問</div>
+    <div class="q-text" id="question"></div>
+    <div>夜の3分で、今日の分だけ置いていく場所です。</div>
+  </div>
+
+  <nav role="tablist">
+    <button id="tab-record" role="tab" aria-selected="true">今日の記録</button>
+    <button id="tab-list" role="tab" aria-selected="false">置いてきた記録</button>
+  </nav>
+
+  <section id="panel-record" class="active">
+    <label for="date">日付（後から足すときは直してください）</label>
+    <input type="date" id="date">
+    <label for="event">1. 今日あったこと（1行で大丈夫です）</label>
+    <input type="text" id="event" maxlength="120" placeholder="例：近所の公園まで散歩した">
+    <label for="body">2. 今日の体の調子</label>
+    <select id="body">
+      <option value="">選んでください</option>
+      <option value="とてもよい">とてもよい</option>
+      <option value="よい">よい</option>
+      <option value="ふつう">ふつう</option>
+      <option value="いまひとつ">いまひとつ</option>
+      <option value="つらい">つらい</option>
+    </select>
+    <label for="body-note">体の調子を一言だけ（書かなくても大丈夫です）</label>
+    <input type="text" id="body-note" maxlength="60" placeholder="例：朝の呼吸で肩が軽くなった">
+    <label for="word">3. 今日、心に残った言葉・場面</label>
+    <input type="text" id="word" maxlength="120" placeholder="例：店員さんの「お大事に」の一言">
+    <label for="photo">今日の1枚（写真の説明を一言だけ。写真そのものは端末の写真アプリに残してください）</label>
+    <input type="text" id="photo" maxlength="60" placeholder="例：夕焼けの川沿い">
+    <button class="big" id="btn-save">今日の分を置く</button>
+    <p class="msg" id="msg" aria-live="polite"></p>
+  </section>
+
+  <section id="panel-list">
+    <ul id="records"></ul>
+    <p class="msg" id="empty">まだ記録はありません。今日の分から置いてみてください。</p>
+    <button class="plain" id="btn-clear">記録をすべて消す</button>
+    <div class="guide">
+      <p><strong>週の振り返りと月のまとめは、上機嫌くらぶで。</strong></p>
+      <p>記録が1週間たまったら、見返す時間の進め方と、月分を1枚にまとめるシートをそちらでお渡しします。（案内の置き場所です。リンク先は未設定です）</p>
+    </div>
+  </section>
+
+  <div class="guide">
+    <p><a href="https://line.me/R/ti/p/@925ywmbw"><strong>えもんの公式LINEへ戻る</strong></a></p>
+  </div>
+  <p class="foot">記録はこの端末のブラウザの中だけに保存されます。機種変更やブラウザのデータ削除で消えます。名前や連絡先の入力欄はありません。抜けた日は、そのまま空けておいて大丈夫です。</p>
+</main>
+
+<script>
+(function(){
+  var KEY = "jinsei-log-records-v1";
+  var QUESTIONS = [
+    "今日、誰に「ありがとう」と思いましたか。",
+    "今日、いちばんほっとした瞬間はいつでしたか。",
+    "今日、体がいちばん喜んだことは何でしたか。",
+    "今日、目に留まった景色や色は何でしたか。",
+    "今日、誰の言葉が心に残りましたか。",
+    "今日、自分をほめてあげたいことは何ですか。",
+    "この1週間で、いちばん残しておきたい場面は何ですか。"
+  ];
+  var dateInput = document.getElementById("date");
+  var msg = document.getElementById("msg");
+
+  function todayStr(){
+    var d = new Date();
+    var m = String(d.getMonth()+1).padStart(2,"0");
+    var day = String(d.getDate()).padStart(2,"0");
+    return d.getFullYear()+"-"+m+"-"+day;
+  }
+  function dayIndex(dateStr){
+    var d = new Date(dateStr+"T00:00:00");
+    var start = new Date(d.getFullYear(),0,0);
+    return Math.floor((d - start) / 86400000);
+  }
+  function showQuestion(){
+    var idx = dayIndex(dateInput.value || todayStr()) % QUESTIONS.length;
+    document.getElementById("question").textContent = QUESTIONS[idx];
+  }
+  dateInput.value = todayStr();
+  dateInput.max = todayStr();
+  dateInput.addEventListener("change", showQuestion);
+  showQuestion();
+
+  function load(){
+    try { return JSON.parse(localStorage.getItem(KEY)) || {}; }
+    catch(e){ return {}; }
+  }
+  function saveAll(records){ localStorage.setItem(KEY, JSON.stringify(records)); }
+
+  document.getElementById("btn-save").addEventListener("click", function(){
+    var date = dateInput.value;
+    if(!date){ msg.textContent = "日付を選んでください。"; return; }
+    if(date > todayStr()){ msg.textContent = "未来の日付は置けません。今日までの日付を選んでください。"; return; }
+    var ev = document.getElementById("event").value.trim();
+    var body = document.getElementById("body").value;
+    var bodyNote = document.getElementById("body-note").value.trim();
+    var word = document.getElementById("word").value.trim();
+    var photo = document.getElementById("photo").value.trim();
+    if(!ev && !body && !word && !photo){
+      msg.textContent = "どれか1つだけで大丈夫です。1行だけ置いてみてください。";
+      return;
+    }
+    var records = load();
+    var exists = !!records[date];
+    records[date] = {event:ev, body:body, bodyNote:bodyNote, word:word, photo:photo};
+    saveAll(records);
+    msg.textContent = exists ? "その日の分を置き直しました。" : "置けました。今日の分はこれで終わりです。";
+    render();
+  });
+
+  function esc(s){
+    return String(s || "").replace(/[&<>"']/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+  }
+
+  function renderList(records){
+    var ul = document.getElementById("records");
+    var empty = document.getElementById("empty");
+    var dates = Object.keys(records).sort().reverse();
+    ul.innerHTML = "";
+    empty.style.display = dates.length ? "none" : "block";
+    dates.forEach(function(date){
+      var r = records[date];
+      var li = document.createElement("li");
+      var html = '<div class="when">' + esc(date) + "</div>";
+      if(r.event) html += '<div class="row"><span class="k">出来事</span>' + esc(r.event) + "</div>";
+      if(r.body || r.bodyNote) html += '<div class="row"><span class="k">体の調子</span>' + esc(r.body) + (r.bodyNote ? "　" + esc(r.bodyNote) : "") + "</div>";
+      if(r.word) html += '<div class="row"><span class="k">心に残った</span>' + esc(r.word) + "</div>";
+      if(r.photo) html += '<div class="row"><span class="k">今日の1枚</span>' + esc(r.photo) + "</div>";
+      li.innerHTML = html;
+      var del = document.createElement("button");
+      del.textContent = "この日を消す";
+      del.addEventListener("click", function(){
+        var recs = load();
+        delete recs[date];
+        saveAll(recs);
+        render();
+      });
+      li.appendChild(del);
+      ul.appendChild(li);
+    });
+  }
+
+  function render(){ renderList(load()); }
+
+  document.getElementById("btn-clear").addEventListener("click", function(){
+    if(confirm("記録をすべて消します。よろしいですか。")){
+      saveAll({});
+      render();
+    }
+  });
+
+  var tabs = [["tab-record","panel-record"],["tab-list","panel-list"]];
+  tabs.forEach(function(pair){
+    document.getElementById(pair[0]).addEventListener("click", function(){
+      tabs.forEach(function(p){
+        document.getElementById(p[0]).setAttribute("aria-selected", p[0]===pair[0] ? "true" : "false");
+        document.getElementById(p[1]).className = p[1]===pair[1] ? "active" : "";
+      });
+      render();
+    });
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
